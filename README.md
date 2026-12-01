@@ -8,7 +8,7 @@ Bilingual academic website for Zida Yang, a doctoral student at Guanghua School 
 
 ## Editing the site
 
-Edit publication and repository entries in `tools/content.py`. Bilingual homepage copy and navigation live in `tools/homepage.py`; the complete research index is rendered by `tools/build.py`. Run `python tools/build.py` and commit the generated pages. Preview from the repository root with `python -m http.server`.
+Edit publication and repository entries in `tools/content.py`. Bilingual homepage copy and navigation live in `tools/homepage.py`; the WSDM exhibit is in `tools/wsdm_showcase.py`. The complete research index is rendered by `tools/build.py`. Run `python tools/build.py` and commit the generated pages. Preview from the repository root with `python -m http.server`.
 
 GitHub Pages serves the committed HTML from the root of the main branch. The site works without third-party fonts, analytics, or a runtime API key.
 
@@ -19,9 +19,18 @@ EvoVLA video and model figures are credited to the [team project](https://aigeek
 ## December 2026 content update
 
 - Added Beyond Vote-NDCG with AAAI 2027 acceptance and author order supplied by the author. Its summary is based on the supplied manuscript. The anonymous submission and review materials are not distributed by this site; no public paper URL has been invented.
-- WSDM 2027 Findings entries preserve the author-supplied acceptance status. Conference abstracts, workshops, preprints, and proceedings remain separate categories.
+- WSDM 2027 Findings entries preserve the author-supplied acceptance status. The three papers' full author lists, first-author credit, and research summaries were updated from the author's CMT submission summaries on December 1, 2026. The official [WSDM call](https://wsdm-conference.org/2027/cffp.html) distinguishes the submission track from the Findings publication track; a Main Track submission is not reported as a main-track acceptance. Conference abstracts, workshops, preprints, and proceedings remain separate categories.
 - Preserved Oral labels for EMNLP, GroundLM, and INDL-9 entries, as confirmed by the author.
 - EMER-Guard's co-first-author and project-leader credit is verified against the [published PDF](https://aclanthology.org/2026.emnlp-main.1205.pdf). Beyond Static Grounding's co-first and corresponding-author credit is verified against its [published PDF](https://aclanthology.org/2026.emnlp-main.1494.pdf).
 - Updated the public repository directory, including the semantic COUNT audit artifact and the T3 Code fork. A repository name containing a conference name is not treated as acceptance evidence.
 
 Design research: the clear research hierarchy of [Andrej Karpathy](https://karpathy.ai/), the editorial project presentation of [Brittany Chiang](https://brittanychiang.com/), and the exploratory interactions of [Bruno Simon](https://bruno-simon.com/). This site uses an original layout, illustrations, and implementation.
+
+The WSDM update also draws on the interactive explanations of [Bartosz Ciechanowski](https://ciechanow.ski/) and the purposeful interface motion of [Josh W. Comeau](https://www.joshwcomeau.com/). No source code or visual assets were copied from these sites.
+
+### WSDM exhibit behavior
+
+- **MechEdit-Agent:** switch a declared operational action while the shared environment remains fixed. The map is conceptual and performs no flood simulation or real-world outcome prediction.
+- **EXACT-Bench:** select among four combinations of target date and evidence cutoff. The illustration distinguishes historical invariance, unavailable future evidence, and newly available evidence. It illustrates a retrieval contract, not general forecasting ability.
+- **CONSERVE:** vary exact copies from one to six and optionally add a distinct fact to one page. Repetition preserves the unique evidence count; new content changes it. No runtime claim of implementing or benchmarking CONSERVE is made.
+- Tabs support arrow keys, Home, End, focus indication, accessible panel names, and direct section links. Motion respects the global pause setting and reduced-motion preference. All publication descriptions remain readable without JavaScript.

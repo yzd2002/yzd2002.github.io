@@ -1,0 +1,84 @@
+"""Editorial homepage and shared navigation; all interactive data is local."""
+from html import escape
+from research_lab import research_lab
+from content import GITHUB, SCHOLAR, AUTHOR, GH
+
+def link(url, text, cls=''):
+    return f'<a href="{escape(url, quote=True)}" class="{cls}">{text}</a>'
+
+def icon(name):
+    paths = {'book':'<path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15"/>',
+             'code':'<path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>',
+             'mail':'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 6 9 7 9-7"/>',
+             'pause':'<path d="M8 5v14M16 5v14"/>',
+             'spark':'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>'}
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>'
+
+def header(zh, active):
+    t = lambda en, cn: cn if zh else en
+    path = '/zh/' if zh else '/'
+    other = ('/' if zh else '/zh/')+('publications.html' if active=='index' else '')
+    return f'''<a href="#main" class="skip">{t('Skip to content','跳至正文')}</a><header class="top"><div class="wrap nav">
+    <a class="brand" href="{path}" aria-label="Zida Yang home"><span class="stamp">zy<span>.</span></span><span class="brand-sub">{t('AI RESEARCH','人工智能研究')}</span></a>
+    <nav aria-label="{t('Main navigation','主导航')}">{link(path+'#research',t('Research','研究'))}{link(path+'publications.html',t('Publications','成果'),'active' if active=='index' else '')}{link(path+'#projects',t('Open source','开源'))}{link(path+'#about',t('About','关于'))}</nav>
+    <div class="nav-tools"><button class="motion-toggle" type="button" aria-pressed="false" hidden>{icon('pause')}<span>{t('Pause motion','暂停动效')}</span></button><a class="lang" href="{other}" lang="{t('zh-CN','en')}">{t('中文','EN')}</a></div></div></header>'''
+
+def footer(zh):
+    t = lambda en, cn: cn if zh else en
+    return f'''<footer><div class="wrap footer-main"><div class="footer-name">Zida Yang<span>杨子达</span></div><div>{t('Curiosity, made testable.','让好奇心，经得起检验。')}<div class="footer-links">{link(GITHUB,'GitHub')}{link(SCHOLAR,'Google Scholar')}{link(AUTHOR,'ACL Anthology')}</div></div></div><div class="wrap footer-bottom"><span>{t('Peking University · Guanghua School of Management','北京大学 · 光华管理学院')}</span><span>{t('Updated December 2026','更新于 2026 年 12 月')}</span><a href="#main">{t('Back to top','返回顶部')}</a></div></footer>'''
+
+def homepage(zh, papers, repos):
+    t = lambda en, cn: cn if zh else en
+    pre = '../' if zh else './'
+    path = '/zh/' if zh else '/'
+    pub = path+'publications.html'
+    themes = [
+        ('Evidence','证据','What makes a decision trustworthy?','怎样的判断值得信任？','Fixed criteria. Traceable evidence. Testable behavior.','固定标准，可追溯证据，可检验行为。'),
+        ('Retrieval','检索','What could we know at that moment?','在那一刻，我们能知道什么？','Time-aware knowledge. Independent sources. Auditable answers.','时间可用性，独立来源，可审计回答。'),
+        ('Embodied AI','具身智能','How does an agent know it made progress?','智能体如何知道自己取得了进展？','Perception, memory, and action in the physical world.','连接真实世界中的感知、记忆与行动。')]
+    buttons = ''.join(f'<button type="button" data-theme="{i}" aria-pressed="{str(i==0).lower()}" data-question="{t(q,cq)}" data-detail="{t(d,cd)}">{t(en,cn)}</button>' for i,(en,cn,q,cq,d,cd) in enumerate(themes))
+    hero = f'''<section class="hero wrap"><div class="hero-copy">
+    <div class="identity"><img src="{pre}assets/zida-yang.jpg" alt="{t('Zida Yang','杨子达')}" width="60" height="60"><div><span class="eyebrow">PEKING UNIVERSITY</span><span>{t('Ph.D. student · Guanghua School of Management','光华管理学院 · 博士研究生')}</span></div></div>
+    <h1>Zida Yang<span lang="zh">杨子达</span></h1><p class="hero-statement">{t('Building AI<br><span>worth trusting.</span>','让人工智能<br><span>更值得信任。</span>')}</p>
+    <p class="hero-description">{t('I turn questions about AI into systems we can test, inspect, and improve — from evidence-grounded decisions to agents that act in the real world.','我把对人工智能的好奇转化为可检验、可审计、可改进的系统，从基于证据的决策，走向在真实世界中行动的智能体。')}</p>
+    <div class="actions">{link(pub,icon('book')+t('Explore my research','探索我的研究'),'btn')}{link(GITHUB,icon('code')+'GitHub','btn btn-secondary')}</div>
+    <p class="hero-footnote">{t('Trustworthy AI <span>·</span> Information systems <span>·</span> Embodied intelligence','可信 AI <span>·</span> 信息系统 <span>·</span> 具身智能')}</p></div>
+    <div class="hero-visual"><div class="visual-top"><span class="live-dot"></span><span>{t('A RESEARCH CONSTELLATION','研究星图')}</span><span class="visual-coordinate">E / R / A</span></div>
+    <div class="constellation"><canvas id="constellation" aria-label="{t('Animated visualization of three interconnected research directions','三组相互关联的研究方向动画')}" role="img"></canvas><div class="orbit-label label-e">{t('Evidence','证据')}</div><div class="orbit-label label-r">{t('Reasoning','推理')}</div><div class="orbit-label label-a">{t('Action','行动')}</div><div class="orb-core">{icon('spark')}</div></div>
+    <div class="visual-bottom"><div class="theme-tabs" aria-label="{t('Explore research directions','探索研究方向')}">{buttons}</div><div class="theme-caption" aria-live="polite"><h2 id="theme-question">{t(themes[0][2],themes[0][3])}</h2><p id="theme-detail">{t(themes[0][4],themes[0][5])}</p></div></div></div></section>
+    <aside class="news wrap"><span class="news-label">{t('LATEST RESEARCH','研究近况')}</span><div><span class="accept-dot"></span><strong>AAAI 2027</strong><span>{t('Beyond Vote-NDCG accepted','Beyond Vote-NDCG 获录用')}</span></div>{link(pub+'#beyond-vote',t('Explore the work','查看研究'),'textlink')}</aside>'''
+
+    demo = f'''<div class="ranking-demo"><div class="demo-top"><span>{t('INTERACTIVE CONCEPT','交互概念演示')}</span><span class="fixed-pill">{t('Fixed rubric','固定评分标准')}</span></div><h3>{t('Change the pool.<br>Keep the evidence.','改变候选集合，<br>保持证据不变。')}</h3><div class="score-row"><span>{t('Review A','评论 A')}</span><div class="score-track"><i style="--score:72%"></i></div><b>7.2</b><span class="stable">{t('Fixed','不变')}</span></div><div class="score-row"><span>{t('Review B','评论 B')}</span><div class="score-track"><i style="--score:54%"></i></div><b>5.4</b><span></span></div><div class="score-row new-candidate"><span>{t('Review C','评论 C')}</span><div class="score-track"><i style="--score:88%"></i></div><b>8.8</b><span class="stable">{t('New','新增')}</span></div><div class="pool-result" role="status">{t('Review A: rank 1 of 2. Score: 7.2.','评论 A：2 项中排名第 1，分数 7.2。')}</div><button type="button" class="pool-toggle" aria-pressed="false">{t('Add a stronger candidate','加入更强的候选')}</button><p class="demo-disclaimer">{t('Illustrative scores, not experimental results. Ranks can change; the same evidence receives the same score.','分数仅为概念示例，并非实验结果。排名可以改变，同一证据的分数保持不变。')}</p></div>'''
+    featured = f'''<section class="section wrap" id="research"><div class="section-head reveal"><div><p class="eyebrow">{t('QUESTIONS INTO CONTRIBUTIONS','从问题到研究贡献')}</p><h2>{t('Selected research<span>.</span>','代表研究<span>。</span>')}</h2></div>{link(pub,t('All publications','全部学术成果'),'textlink')}</div>
+    <article class="flagship reveal"><div class="flagship-copy"><div class="badges"><span>AAAI 2027</span><span>{t('Accepted','已录用')}</span><span>{t('First author','第一作者')}</span></div><h3>Beyond<br> Vote-NDCG</h3><p class="flagship-subtitle">{t('A review ranking should stand on its evidence.','让评论排序建立在证据之上。')}</p><p>{t('We fix the buyer questions before reading the candidate reviews, then score extracted text and image evidence. The result is an interface for testing what a ranking depends on — and what it should stay independent of.','在读取候选评论之前固定买家问题，再依据抽取的文本与图像证据评分。通过可检验的接口，明确排序依赖什么，以及不应受什么影响。')}</p>{link(pub+'#beyond-vote',t('Research details','研究详情'),'textlink')}</div>{demo}</article>'''
+    cards = ''
+    for id,name,visual in [('2026.emnlp-main.1205','EMER-Guard','guard'),('2026.emnlp-main.1494','Beyond Static Grounding','grounding'),('evovla','EvoVLA','robot')]:
+        p = next(x for x in papers if x['id']==id)
+        if visual=='robot':
+            cover = f'<img loading="lazy" src="{pre}assets/evovla-stacking.jpg" width="640" height="360" alt="{t("EvoVLA robot stacking blocks","EvoVLA 机械臂堆叠积木")}"><span class="media-label">{t("REAL ROBOT EXPERIMENT","真实机器人实验")}</span>'
+        elif visual=='guard':
+            cover = f'<div class="protocol-visual"><div class="protocol-doc"><span></span><i></i><i></i><i></i></div><div class="protocol-check">✓</div><div class="protocol-caption">{t("INSTRUCTION → VERIFICATION","指令 → 规程核验")}</div><div class="scan-line"></div></div>'
+        else:
+            cover = f'<div class="grounding-visual"><div class="source-node n1">{t("Source A","证据 A")}</div><div class="source-node n2">{t("Source B","证据 B")}</div><div class="source-node n3">{t("Answer","回答")}</div><svg viewBox="0 0 400 220" aria-hidden="true"><path d="M90 70C180 70 180 110 295 110M90 150C180 150 180 110 295 110"/></svg><span class="grounding-label">{t("TEST THE CONNECTION","检验证据与回答的关系")}</span></div>'
+        presentation = f'<span class="presentation">{t("Oral","口头报告 Oral")}</span>' if p['presentation']=='Oral' else ''
+        role = t('Co-first author','共同第一作者') if id=='evovla' else (t('Co-first & corresponding author','共同第一作者、通讯作者') if id=='2026.emnlp-main.1494' else t('Co-first author · Project lead','共同第一作者 · 项目负责人'))
+        cards += f'<article class="research-card reveal"><a class="card-visual {visual}" href="{p["url"]}" aria-label="{name}">{cover}</a><div class="card-copy"><div class="card-meta">{p["venue"]}{presentation}</div><h3>{link(p["url"],name)}</h3><p>{escape(p["cn"] if zh else p["note"])}</p><div class="card-foot"><span>{role}</span>{link(p["url"],t("Read research","阅读研究"),"textlink")}</div></div></article>'
+    featured += f'<div class="research-grid">{cards}</div></section>'
+
+    accepted = [('mechedit','MechEdit-Agent',t('Editing mechanisms, auditing consequences.','可编辑机制，可审计后果。')),('exact','EXACT-Bench',t('Retrieval through the lens of time.','在时间约束下重新检验检索。')),('copies','Copies Should Not Create Evidence',t('More copies ≠ more independent evidence.','更多副本 ≠ 更多独立证据。'))]
+    entries = ''.join(f'<a href="{pub}#{id}" class="accepted-card reveal"><span>WSDM 2027 FINDINGS</span><h3>{name}</h3><p>{desc}</p><small>{t("Accepted","已录用")}</small></a>' for id,name,desc in accepted)
+    recent = f'<section class="wrap forthcoming"><div class="small-heading"><h2>{t("Also forthcoming","更多新近录用")}</h2><p>{t("Three perspectives on auditable AI systems.","从三个角度探索可审计的 AI 系统。")}</p></div><div class="accepted-grid">{entries}</div></section>'
+    demos = f'<section class="lab-section" id="lab"><div class="wrap lab-grid"><div class="lab-intro reveal"><p class="eyebrow">{t("EXPLORE, DON’T JUST READ","亲手试一试")}</p><h2>{t("Research<br>in motion<span>.</span>","让研究<br>动起来<span>。</span>")}</h2><p>{t("A small change can reveal a lot about an AI system. Alter a source, move a decision through time, or watch a robot complete a real task.","一个微小的变化，就可能揭示 AI 系统的行为。改变一份证据，移动决策时间，或观看机器人完成真实任务。")}</p><div class="lab-legend"><span></span>{t("Two conceptual demos. One real experiment.","两组概念演示，一段真实实验。")}</div></div>{research_lab(zh,pre,pub)}</div></section>'
+
+    projects = [
+        ('Semantic COUNT audit',GH+'yzd2002/semantic-aggregation-audit-icde2027',t('Reproducible artifact','可复现实验'),t('Batch-fidelity checks, complete execution costs, and CPU replay of recorded results.','批量保真度检验、完整执行成本，以及基于记录结果的 CPU 复现。')),
+        ('EvoVLA',GH+'AIGeeksGroup/EvoVLA',t('Collaborative research','合作研究'),t('Code and data for self-evolving vision–language–action models.','自进化视觉语言动作模型的代码与数据。')),
+        ('MobileVLA-R1',GH+'AIGeeksGroup/MobileVLA-R1',t('Collaborative research','合作研究'),t('Reinforcement learning for mobile robot navigation and action.','用于移动机器人导航与行动的强化学习研究。')),
+        ('Geometry-consistent worlds',GH+'AIGeeksGroup/Awesome-GC-VWM',t('Survey & reading list','综述与阅读清单'),t('A map of video world models that preserve spatial structure across time and views.','梳理跨时间、跨视角保持空间结构的视频世界模型。'))]
+    pcards = ''.join(f'<a href="{url}" class="project-card reveal"><div>{icon("code")}<span>{kind}</span></div><h3>{name}</h3><p>{desc}</p><span class="project-link">{t("Explore repository","浏览仓库")}</span></a>' for name,url,kind,desc in projects)
+    kinds = {'Research fork':'合作研究 · Fork','Fork':'Fork','Repository':'研究仓库','Project':'项目','Profile':'个人资料','Website':'网站'}
+    directory = ''.join(f'<li>{link(GITHUB+"/"+name,escape(name))}<span>{kinds[k] if zh else k}</span><p>{cn if zh else en}</p></li>' for name,k,en,cn in repos)
+    resources = f'<section class="section wrap" id="projects"><div class="section-head reveal"><div><p class="eyebrow">{t("IDEAS YOU CAN BUILD ON","让研究可以被继续构建")}</p><h2>{t("Open by design<span>.</span>","开放研究<span>。</span>")}</h2></div>{link(GITHUB,"GitHub / yzd2002","textlink")}</div><div class="project-grid">{pcards}</div><details class="repos"><summary>{t("All public repositories","全部公开仓库")}<span>{len(repos)}</span><i aria-hidden="true">+</i></summary><ul>{directory}</ul></details></section>'
+    about = f'''<section class="about-section" id="about"><div class="wrap about-grid"><div class="about-photo reveal"><img loading="lazy" src="{pre}assets/zida-yang.jpg" alt="{t('Portrait of Zida Yang','杨子达肖像')}" width="192" height="256"><span>杨子达 / Zida Yang</span></div><div class="about-copy reveal"><p class="eyebrow">{t('THE PERSON BEHIND THE QUESTIONS','问题背后的人')}</p><h2>{t('Curiosity.<br>Rigor. Real-world impact.','保持好奇，<br>严谨求证，走向现实。')}</h2><p>{t('I am a Ph.D. student at the Guanghua School of Management, Peking University, where I began my doctoral studies in 2024. My research sits at the intersection of artificial intelligence and management science and information systems.','我于 2024 年进入北京大学光华管理学院攻读博士学位，研究方向为管理科学与信息系统，关注人工智能与管理科学的交叉问题。')}</p><p>{t('I am drawn to the gap between a system that appears capable and one whose behavior we can actually understand. I work on making evidence, constraints, and decision processes explicit — and on bringing those ideas into retrieval systems and embodied agents.','我尤其关注看起来表现良好的系统，其行为是否真正能够被理解和检验。我尝试让证据、约束和决策过程变得明确，并将这些想法用于检索系统与具身智能体。')}</p><p>{t('Beyond models, I study the people behind AI. Two conference abstracts accepted for oral presentation at INDL-9 explore worker-verified traceability and worker participation in AI supply-chain governance.','在模型之外，我也关注 AI 背后的劳动者。两篇获 INDL-9 口头报告录用的会议摘要，分别探讨劳动者核验的可追溯性，以及劳动者参与 AI 供应链治理。')}</p><div class="inline">{link('https://indl-9.sciencesconf.org/736729',t('INDL-9 · Traceability · Oral','INDL-9 · 可追溯性 · Oral'),'textlink')}{link('https://indl-9.sciencesconf.org/736739',t('INDL-9 · Governance · Oral','INDL-9 · 治理 · Oral'),'textlink')}</div></div></div></section>
+    <section class="contact wrap reveal"><div><p class="eyebrow">{t('LET’S COMPARE QUESTIONS','从一个好问题开始交流')}</p><h2>{t('Good research starts<br>with a conversation.','期待与您交流，<br>让好问题成为好研究。')}</h2></div><div><p>{t('Interested in trustworthy AI, retrieval, or embodied intelligence? I’d be glad to connect.','如果您也关注可信 AI、信息检索或具身智能，欢迎交流研究与合作想法。')}</p>{link('mailto:2401111090@stu.pku.edu.cn',icon('mail')+t('Get in touch','联系我'),'btn')}<span class="email">2401111090@stu.pku.edu.cn</span></div></section>'''
+    return hero+featured+recent+demos+resources+about

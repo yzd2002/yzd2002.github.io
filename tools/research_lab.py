@@ -11,7 +11,7 @@ def model_figure(zh, prefix):
     return f'''<figure class="model-figure"><a href="{full}" aria-label="{t("Open the full EvoVLA architecture diagram","查看 EvoVLA 高清架构原图")}"><img loading="lazy" src="{prefix}assets/evovla-method.webp" width="1100" height="671" alt="{t("EvoVLA architecture showing reward modeling, pose-based exploration and memory","EvoVLA 架构图，展示奖励建模、基于物体姿态的探索与记忆模块")}"></a>
     <figcaption><span class="micro">EvoVLA · ECCV 2026</span><h3>{t("How a robot tracks progress","机器人如何追踪任务进展")}</h3>
     <p>{t("Our model rewards individual stages of a task, explores using object poses, and retrieves earlier observations when a later action needs context.","在长时程任务中，我们按阶段给出奖励，依据物体姿态探索，并在后续动作需要上下文时调取先前的观察。")}</p>
-    <div class="inline"><a class="textlink" href="{full}">{t("Full-size figure","高清原图")} ↗</a><a class="textlink" href="{PROJECT}">{t("Project and credits","项目与署名")} ↗</a><a class="textlink" href="{prefix}assets/evovla-stacking.gif">{t("Experiment GIF","实验动图")} ↗</a></div></figcaption></figure>'''
+    <div class="inline"><a class="textlink" href="{full}">{t("Full-size figure","高清原图")}</a><a class="textlink" href="{PROJECT}">{t("Project and credits","项目与署名")}</a><a class="textlink" href="{prefix}assets/evovla-stacking.gif">{t("Experiment GIF","实验动图")}</a></div></figcaption></figure>'''
 
 
 def research_lab(zh, prefix, publications):
@@ -35,7 +35,7 @@ def research_lab(zh, prefix, publications):
             data-status-a="{status_a}" data-status-b="{status_b}" data-symbol-a="{symbol_a}" data-symbol-b="{symbol_b}">
             <div class="study-title"><span>{t("Illustrative example","交互示例")}</span><h2>{heading}</h2><p>{question}</p></div>
             {diagram}<div class="readout" id="result-{key}" role="status" aria-atomic="true"><strong class="state-label">{status_a}</strong><span>{primary}</span><b>{result_a}</b></div>
-            <div class="study-actions"><button type="button" data-change aria-controls="result-{key}">{act}</button><a href="{escape(target)}">{paper_name} ↗</a></div>
+            <div class="study-actions"><button type="button" data-change aria-controls="result-{key}">{act}</button><a href="{escape(target)}">{paper_name}</a></div>
             </section>'''
 
     room_a, room_b = t('Room A','A 厅'), t('Room B','B 厅')
@@ -54,9 +54,9 @@ def research_lab(zh, prefix, publications):
         <div class="study-title"><span>ECCV 2026 · EvoVLA</span><h2>{t('Stacking blocks in the real world','真实环境中的积木堆叠')}</h2></div>
         <video controls playsinline muted preload="none" poster="{prefix}assets/evovla-stacking.jpg" aria-label="{t("Real robot stacking blocks","真实机械臂堆叠积木")}">
         <source src="{prefix}assets/evovla-stacking.mp4" type="video/mp4"></video>
-        <div class="film-caption"><span>{t('EvoVLA team footage · 3× speed','EvoVLA 团队实录 · 3 倍速')}</span><a href="{PROJECT}">{t('Full experiment','完整实验')} ↗</a></div></section>'''
+        <div class="film-caption"><span>{t('EvoVLA team footage · 3× speed','EvoVLA 团队实录 · 3 倍速')}</span><a href="{PROJECT}">{t('Full experiment','完整实验')}</a></div></section>'''
     options = [t('Evidence','证据检验'),t('Retrieval','时间检索'),t('Robot demo','机器人实录')]
     buttons = ''.join(f'<button type="button" data-plate="{i}" aria-controls="experiment-{i}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(options))
     return f'''<div class="atlas lab" id="robot-demo"><div class="lab-head"><span class="lab-symbol" aria-hidden="true">∿</span><b>{t("Research lab","研究演示")}</b><span>{t("Zida Yang","杨子达")}</span></div>
         <div class="switches" aria-label="{t("Choose a demonstration","选择研究演示")}">{buttons}</div>
-        {evidence}{temporal}{robot}<noscript><a class="fallback-film" href="{PROJECT}">{t("Watch the EvoVLA experiment","观看 EvoVLA 实验视频")} ↗</a></noscript></div>'''
+        {evidence}{temporal}{robot}<noscript><a class="fallback-film" href="{PROJECT}">{t("Watch the EvoVLA experiment","观看 EvoVLA 实验视频")}</a></noscript></div>'''

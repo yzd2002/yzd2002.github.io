@@ -8,13 +8,13 @@ Bilingual academic website for Zida Yang, a doctoral student at Guanghua School 
 
 ## Editing the site
 
-Edit publication and repository entries in `tools/content.py`. Bilingual homepage copy and navigation live in `tools/homepage.py`; the WSDM exhibit is in `tools/wsdm_showcase.py`. The complete research index is rendered by `tools/build.py`. Run `python tools/build.py` and commit the generated pages. Preview from the repository root with `python -m http.server`.
+Edit publication and repository entries in `tools/content.py`. Bilingual homepage copy and navigation live in `tools/homepage.py`; the WSDM exhibit is in `tools/wsdm_showcase.py`. The complete research index is rendered by `tools/publications.py`; `tools/research_metadata.py` contains bilingual reading aids and topic assignments. `tools/build.py` generates all four pages. Run `python tools/build.py` and commit the generated pages. Preview from the repository root with `python -m http.server`.
 
 GitHub Pages serves the committed HTML from the root of the main branch. The site works without third-party fonts, analytics, or a runtime API key.
 
 The research constellation is an original canvas illustration with three geometric states. The candidate-pool, evidence-conflict, and temporal-retrieval interactions use illustrative inputs, not experimental measurements. Motion can be paused; the site also honors `prefers-reduced-motion`. Canvas animation stops when outside the viewport or when the document is hidden. Publication content remains available without JavaScript.
 
-EvoVLA video and model figures are credited to the [team project](https://aigeeksgroup.github.io/EvoVLA/). The stacking clip is the complete external-camera sequence at 3× playback speed, with an MP4 for accessible playback and a GIF for sharing. Citation files are the original ACL Anthology BibTeX records. JS and CSS URLs contain content fingerprints to prevent incompatible cached assets.
+EvoVLA video and model figures are credited to the [team project](https://aigeeksgroup.github.io/EvoVLA/). The stacking clip is the complete external-camera sequence at 3× playback speed, with an MP4 for accessible playback and a GIF for sharing. ACL citation files are the original ACL Anthology BibTeX records; the SAGE-PAIR BibTeX is transcribed from its arXiv metadata. JS and CSS URLs contain content fingerprints to prevent incompatible cached assets.
 
 ## December 2026 content update
 
@@ -34,3 +34,11 @@ The WSDM update also draws on the interactive explanations of [Bartosz Ciechanow
 - **EXACT-Bench:** select among four combinations of target date and evidence cutoff. The illustration distinguishes historical invariance, unavailable future evidence, and newly available evidence. It illustrates a retrieval contract, not general forecasting ability.
 - **CONSERVE:** vary exact copies from one to six and optionally add a distinct fact to one page. Repetition preserves the unique evidence count; new content changes it. No runtime claim of implementing or benchmarking CONSERVE is made.
 - Tabs support arrow keys, Home, End, focus indication, accessible panel names, and direct section links. Motion respects the global pause setting and reduced-motion preference. All publication descriptions remain readable without JavaScript.
+
+## Bibliography and reading experience audit
+
+The [1 December 2026 reconciliation](docs/bibliography-audit-2026-12-01.md) maps every record from the complete Google Scholar profile to its disposition. The site contains 21 distinct records: 15 authored Scholar records, four author-confirmed acceptances, and two conference abstracts. A whole-workshop proceedings record is not counted as a personally authored paper.
+
+The research library supports topic, publication-type and keyword filters, shareable filter URLs, bilingual navigation with filter preservation, a compact reading mode, print styles, and BibTeX copying. A paper permalink clears incompatible filters so the requested paper remains reachable. On phones, native topic/type selectors replace the desktop sidebar. All records remain readable with JavaScript disabled.
+
+The homepage introduces three research directions with representative papers, direct academic profile links, and concise contribution summaries. Publication titles and author order remain authoritative; topic groupings are editorial reading aids. Mobile layouts prioritize identity, research links and current work before the animated constellation. Visual motion remains pausable and honors system reduced-motion settings.

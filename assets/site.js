@@ -224,58 +224,71 @@ for (const button of document.querySelectorAll('.copy-citation')) {
   });
 }
 
+// Filters compose across topic, publication type, and free text. URL state is
+// shareable and survives language changes; without JS every record is readable.
 const filters = document.querySelector('.filters');
 if (filters) {
   const search = document.getElementById('search');
-  const buttons = Array.from(filters.querySelectorAll('[data-filter]'));
-  const records = Array.from(document.querySelectorAll('.paper'));
+  const type = document.getElementById('publication-type');
+  const topicSelect = document.getElementById('research-topic');
+  const buttons = [...filters.querySelectorAll('[data-topic]')];
+  const records = [...document.querySelectorAll('.paper')];
   const normalize = text => text.toLocaleLowerCase().replace(/[‐‑–—]/g, '-').trim();
-  const entries = records.map(node => ({ node, text: normalize(node.textContent) }));
+  const entries = records.map(node => ({node, text:normalize(node.textContent)}));
   const initial = new URLSearchParams(location.search);
-  let category = buttons.some(button => button.dataset.filter === initial.get('type')) ? initial.get('type') : 'all';
+  let topic = buttons.some(b => b.dataset.topic === initial.get('topic')) ? initial.get('topic') : 'all';
+  type.value = [...type.options].some(o => o.value === initial.get('type')) ? initial.get('type') : 'all';
   search.value = initial.get('q') || '';
   const print = document.getElementById('print-index');
-  print.hidden = false;
+  const compact = document.getElementById('compact-view');
+  print.hidden = compact.hidden = false;
   print.addEventListener('click', () => window.print());
+  compact.addEventListener('click', () => {
+    const on = document.querySelector('.library-main').classList.toggle('compact');
+    compact.setAttribute('aria-pressed', String(on));
+  });
   function update() {
     const terms = normalize(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
-    for (const { node, text } of entries) {
-      const match = (category === 'all' || node.dataset.cat === category) && terms.every(term => text.includes(term));
+    for (const {node,text} of entries) {
+      const match = (type.value === 'all' || node.dataset.cat === type.value)
+        && (topic === 'all' || node.dataset.topics.split(' ').includes(topic))
+        && terms.every(term => text.includes(term));
       node.hidden = !match;
       if (match) count++;
     }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === category));
-    }
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+    topicSelect.value = topic;
     document.getElementById('matches').textContent = page.lang === 'en'
-      ? count + (count === 1 ? ' record' : ' records') : '共 ' + count + ' 项成果';
+      ? count + (count === 1 ? ' record' : ' records') + ' / ' + records.length
+      : '共 ' + count + ' 项 / 全部 ' + records.length + ' 项';
     document.getElementById('empty').hidden = count > 0;
     const url = new URL(location.href);
-    if (category === 'all') url.searchParams.delete('type');
-    else url.searchParams.set('type', category);
-    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
-    else url.searchParams.delete('q');
-    if (location.href !== url.href) history.replaceState(null, '', url);
+    for (const [key,value] of [['topic',topic],['type',type.value],['q',search.value.trim()]]) {
+      if (!value || value === 'all') url.searchParams.delete(key);
+      else url.searchParams.set(key,value);
+    }
+    if (location.href !== url.href) history.replaceState(null,'',url);
     const languageLink = document.querySelector('.lang');
     const translation = new URL(languageLink.href);
-    translation.search = url.search;
-    translation.hash = url.hash;
+    translation.search = url.search; translation.hash = url.hash;
     languageLink.href = translation.href;
   }
-  for (const button of buttons) {
-    button.addEventListener('click', () => { category = button.dataset.filter; update(); });
-  }
-  search.addEventListener('input', update);
-  window.addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && target.classList.contains('paper') && target.hidden) {
-      search.value = '';
-      category = 'all';
-      update();
-      target.scrollIntoView();
+  function revealAnchor() {
+    const target = records.find(node => '#'+node.id === location.hash);
+    if (target?.hidden) {
+      search.value = ''; topic = type.value = 'all'; update();
+      target.scrollIntoView({behavior:'instant', block:'start'});
     }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {topic = b.dataset.topic; update();}));
+  type.addEventListener('change',update);
+  topicSelect.addEventListener('change', () => {topic = topicSelect.value; update();});
+  search.addEventListener('input',update);
+  document.getElementById('reset-filters').addEventListener('click', () => {
+    search.value = ''; topic = type.value = 'all'; update(); search.focus();
   });
+  window.addEventListener('hashchange',revealAnchor);
   filters.hidden = false;
-  update();
+  update(); revealAnchor();
 }

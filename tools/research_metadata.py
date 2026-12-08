@@ -13,6 +13,7 @@ TOPICS = {
 
 # id: (topic keys, English reading aid, Chinese reading aid)
 READING = {
+    'sage-screenwriting': (('people','evidence'), 'Distinguish narrative consistency from authorship judgments through a reproducible benchmark audit and a review of attribution studies.', '通过可复现的基准审计与作者归属研究综述，区分剧本叙事一致性和读者对创作者的判断。'),
     'beyond-vote': (('evidence','retrieval'), 'Score each review against fixed questions and extracted evidence, independently of the candidate pool.', '依据固定问题与抽取证据为评论评分，使同一评论的分数不随候选池变化。'),
     'mechedit': (('retrieval',), 'Compare declared emergency interventions through an auditable, mechanism-editable event twin.', '通过可审计、可编辑机制的事件孪生，比较显式声明的应急干预方案。'),
     'exact': (('retrieval',), 'Separate when a fact applies from when its evidence becomes available, and test for hindsight leakage.', '区分事实生效时间与证据可得时间，检验检索系统是否使用了当时尚未知晓的信息。'),

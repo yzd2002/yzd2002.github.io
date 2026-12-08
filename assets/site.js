@@ -276,11 +276,24 @@ if (filters) {
   }
   function revealAnchor() {
     const target = records.find(node => '#'+node.id === location.hash);
+    if (!target) return;
     if (target?.hidden) {
       search.value = ''; topic = type.value = 'all'; update();
-      target.scrollIntoView({behavior:'instant', block:'start'});
     }
+    // Revealing the filters can change layout after the browser's native jump.
+    // Align long records at their heading once the final layout is available.
+    requestAnimationFrame(() => target.scrollIntoView({behavior:'instant', block:'start'}));
+    const languageLink = document.querySelector('.lang');
+    const translation = new URL(languageLink.href);
+    translation.hash = location.hash;
+    languageLink.href = translation.href;
   }
+  document.querySelectorAll('.paper-links a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.hash === location.hash) { event.preventDefault(); revealAnchor(); }
+    });
+  });
   buttons.forEach(b => b.addEventListener('click', () => {topic = b.dataset.topic; update();}));
   type.addEventListener('change',update);
   topicSelect.addEventListener('change', () => {topic = topicSelect.value; update();});

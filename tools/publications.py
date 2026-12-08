@@ -2,6 +2,7 @@
 from html import escape
 from content import SCHOLAR, AUTHOR, ORCID
 from research_metadata import TOPICS, READING
+from journal_context import journal_context
 
 
 def publications(zh, papers, assets):
@@ -34,7 +35,7 @@ def publications(zh, papers, assets):
       <button type="button" id="reset-filters">{t('Reset filters','重置筛选')}</button>
       <p class="library-key">{t('Accepted work, published papers, preprints, and abstracts are labeled separately.','已录用、已发表、预印本与会议摘要分别标注。')}</p>
     </aside>'''
-    roles = {'Co-first & corresponding author':'共同第一作者、通讯作者', 'Co-first author':'共同第一作者', 'First author':'第一作者', 'Co-first author · Project lead':'共同第一作者 · 项目负责人', 'First author · Project lead':'第一作者 · 项目负责人'}
+    roles = {'Co-first & corresponding author':'共同第一作者、通讯作者', 'Co-first author':'共同第一作者', 'First author':'第一作者', 'Co-first author · Project lead':'共同第一作者 · 项目负责人', 'First author · Project lead':'第一作者 · 项目负责人', 'Second & corresponding author':'第二作者、通讯作者'}
     rows = ''
     for p in papers:
         topic_keys, en, cn = READING[p['id']]
@@ -43,12 +44,14 @@ def publications(zh, papers, assets):
         role_html = f'<span class="role">{e(role)}</span>' if role else ''
         oral = f'<span class="presentation">{t("Oral", "口头报告 Oral")}</span>' if p['presentation'] == 'Oral' else ''
         title = a(p['url'], p['title'], '') if p['url'] else e(p['title'])
-        labels = {'Record':t('Publication','成果记录'), 'Paper':t('Paper','论文'), 'Code':t('Code','代码'), 'Dataset':t('Dataset','数据集'), 'Reading list':t('Reading list','阅读清单')}
+        labels = {'Record':t('Publication','成果记录'), 'Paper':t('Paper','论文'), 'Code':t('Code','代码'), 'Dataset':t('Dataset','数据集'), 'Reading list':t('Reading list','阅读清单'), 'Journal':t('Journal','期刊官网')}
         links = ([('Record', p['url'])] if p['url'] else []) + list(p['links'])
         links_html = ''.join(a(url, labels.get(label,label)) for label,url in links)
         note = p['cn'] if zh else p['note']
         detail = f'<details class="paper-detail"><summary>{t("Method & scope", "方法与适用范围")}</summary><p>{e(note)}</p></details>' if note else ''
         tags = ''.join(f'<span>{TOPICS[key][int(zh)]}</span>' for key in topic_keys)
+        acceptance = f'<p class="acceptance-date">{t("Accepted on", "录用日期")} <time datetime="{p["accepted_on"]}">{p["accepted_on"]}</time> · {t("Awaiting publication", "待正式发表")}</p>' if p.get('accepted_on') else ''
+        context = journal_context(zh) if p.get('journal') == 'sage-open' else ''
         cite = ''
         bibpath = assets/'citations'/(p['id']+'.bib')
         if bibpath.is_file():
@@ -56,9 +59,9 @@ def publications(zh, papers, assets):
         rows += f'''<article class="paper" id="{e(p['id'])}" data-cat="{p['category']}" data-topics="{' '.join(topic_keys)}">
           <div class="meta"><span>{p['year']}</span><small>{categories[p['category']]}</small></div>
           <div class="record"><div class="venue">{e(p['venue'])}{(' · '+t('Accepted','已录用')) if p['category']=='accepted' else ''}{oral}</div>
-          <h3 lang="en">{title}</h3><p class="by">{by}</p>{role_html}
+          <h3 lang="en">{title}</h3><p class="by">{by}</p>{role_html}{acceptance}
           <p class="research-takeaway">{e(cn if zh else en)}</p><div class="paper-topics">{tags}</div>
-          <div class="inline paper-links">{links_html}{a('#'+p['id'],t('Permalink','固定链接'))}</div>{detail}{cite}</div></article>'''
+          <div class="inline paper-links">{links_html}{a('#'+p['id'],t('Permalink','固定链接'))}</div>{detail}{cite}{context}</div></article>'''
     return f'''<div class="lib-hero"><div class="wrap"><p class="eyebrow">{t('THE RESEARCH LIBRARY','研究目录')}</p>
       <h1>{t('Research library.','研究与成果。')}</h1>
       <p>{t('Explore the questions, methods, and evidence behind my work.','从研究问题到方法与证据，了解我正在探索的方向。')}</p>

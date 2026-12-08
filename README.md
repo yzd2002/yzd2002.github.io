@@ -37,8 +37,12 @@ The WSDM update also draws on the interactive explanations of [Bartosz Ciechanow
 
 ## Bibliography and reading experience audit
 
-The [1 December 2026 reconciliation](docs/bibliography-audit-2026-12-01.md) maps every record from the complete Google Scholar profile to its disposition. The site contains 21 distinct records: 15 authored Scholar records, four author-confirmed acceptances, and two conference abstracts. A whole-workshop proceedings record is not counted as a personally authored paper.
+The [1 December 2026 reconciliation](docs/bibliography-audit-2026-12-01.md) maps every record from the complete Google Scholar profile to its disposition. That snapshot contains 21 distinct records: 15 authored Scholar records, four author-confirmed acceptances, and two conference abstracts. A whole-workshop proceedings record is not counted as a personally authored paper.
 
 The research library supports topic, publication-type and keyword filters, shareable filter URLs, bilingual navigation with filter preservation, a compact reading mode, print styles, and BibTeX copying. A paper permalink clears incompatible filters so the requested paper remains reachable. On phones, native topic/type selectors replace the desktop sidebar. All records remain readable with JavaScript disabled.
 
 The homepage introduces three research directions with representative papers, direct academic profile links, and concise contribution summaries. Publication titles and author order remain authoritative; topic groupings are editorial reading aids. Mobile layouts prioritize identity, research links and current work before the animated constellation. Visual motion remains pausable and honors system reduced-motion settings.
+
+## Sage Open update — 8 December 2026
+
+Added the new Sage Open acceptance to both homepages and research libraries, with the complete author order, second/corresponding-author credit and 7 December acceptance date. A dated journal card presents SSCI indexing, JCR Q1 (2025, Social Sciences, Interdisciplinary) and JIF 2.4 with source links. See the [verification note](docs/sage-open-2026-12-08.md) for sources and scope. The current library contains **22 records**. Journal context is maintained in `tools/journal_context.py`; private manuscript and acceptance correspondence are not published.

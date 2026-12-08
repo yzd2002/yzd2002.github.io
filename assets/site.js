@@ -234,7 +234,7 @@ if (filters) {
   const buttons = [...filters.querySelectorAll('[data-topic]')];
   const records = [...document.querySelectorAll('.paper')];
   const normalize = text => text.toLocaleLowerCase().replace(/[‐‑–—]/g, '-').trim();
-  const entries = records.map(node => ({node, text:normalize(node.textContent)}));
+  const entries = records.map(node => ({node, text:normalize(node.textContent+' '+(node.dataset.search||''))}));
   const initial = new URLSearchParams(location.search);
   let topic = buttons.some(b => b.dataset.topic === initial.get('topic')) ? initial.get('topic') : 'all';
   type.value = [...type.options].some(o => o.value === initial.get('type')) ? initial.get('type') : 'all';

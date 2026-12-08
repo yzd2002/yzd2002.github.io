@@ -45,4 +45,8 @@ The homepage introduces three research directions with representative papers, di
 
 ## Sage Open update — 8 December 2026
 
-Added the new Sage Open acceptance to both homepages and research libraries, with the complete author order, second/corresponding-author credit and 7 December acceptance date. A dated journal card presents SSCI indexing, JCR Q1 (2025, Social Sciences, Interdisciplinary) and JIF 2.4 with source links. See the [verification note](docs/sage-open-2026-12-08.md) for sources and scope. The current library contains **22 records**. Journal context is maintained in `tools/journal_context.py`; private manuscript and acceptance correspondence are not published.
+Added the new Sage Open acceptance to both homepages and research libraries, with the complete author order, second/corresponding-author credit and 7 December acceptance date. A dated journal card presents SSCI indexing, JCR Q1 (2025, Social Sciences, Interdisciplinary) and JIF 2.4 with source links. See the [verification note](docs/sage-open-2026-12-08.md) for sources and scope. The audited library contains **24 records**, including two Chinese journal articles added during the completeness review. Journal context is maintained in `tools/journal_context.py`; private manuscript and acceptance correspondence are not published.
+
+## Publication maintenance
+
+The bibliography lives in `tools/content.py`, with verified author-role annotations in `tools/authorship.py`. Run `python tools/build.py` for the bilingual website and `python tools/profile.py` for the matching GitHub profile copy in `profile/README.md`. Update both outputs together. Source scope and unresolved details are documented in `docs/bibliography-audit-2026-12-08.md`.

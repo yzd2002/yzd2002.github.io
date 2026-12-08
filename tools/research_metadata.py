@@ -13,6 +13,8 @@ TOPICS = {
 
 # id: (topic keys, English reading aid, Chinese reading aid)
 READING = {
+    'script-ethics-cn': (('people',), 'Examines how AI-generated screenplays intersect with screen ethics and representations of national identity.', '讨论 AI 生成剧本与影视伦理、国家形象建构之间的关系。'),
+    'script-comparison-cn': (('people','evidence'), 'Compare Chinese screenplay continuations through narrative structure, text quality, and culturally specific expression.', '从叙事结构、文本质量与文化表达等维度，对比大语言模型的中文剧本续写表现。'),
     'sage-screenwriting': (('people','evidence'), 'Distinguish narrative consistency from authorship judgments through a reproducible benchmark audit and a review of attribution studies.', '通过可复现的基准审计与作者归属研究综述，区分剧本叙事一致性和读者对创作者的判断。'),
     'beyond-vote': (('evidence','retrieval'), 'Score each review against fixed questions and extracted evidence, independently of the candidate pool.', '依据固定问题与抽取证据为评论评分，使同一评论的分数不随候选池变化。'),
     'mechedit': (('retrieval',), 'Compare declared emergency interventions through an auditable, mechanism-editable event twin.', '通过可审计、可编辑机制的事件孪生，比较显式声明的应急干预方案。'),

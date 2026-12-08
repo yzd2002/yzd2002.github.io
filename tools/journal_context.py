@@ -33,7 +33,7 @@ def sage_feature(zh, p, pub):
     return f'''<section class="wrap journal-update reveal" id="sage-open">
       <div class="journal-update-copy"><p class="eyebrow">{t('NEW JOURNAL ACCEPTANCE','最新期刊录用')} <time datetime="{p['accepted_on']}">{t('7 DEC 2026','2026.12.07')}</time></p>
       <div class="journal-kicker">Sage Open <span>{t('Accepted','已录用')}</span></div>
-      <h2>{t('The story. The author.<br>Two different questions.','故事是否一致？<br>作者身份有何影响？')}</h2>
+      <h2>{t('AI-assisted writing.<br>Human-centered questions.','AI 辅助创作，<br>以人为本的问题。')}</h2>
       <p class="journal-update-summary">{t('In AI-assisted writing, narrative consistency and judgments about authorship call for different evidence. Our study brings a reproducible benchmark audit into dialogue with research on attribution.','在 AI 辅助创作中，叙事是否一致与如何判断作者身份，需要不同的证据。我们将可复现的基准审计与作者归属研究相结合，厘清两类问题。')}</p>
       <h3>{escape(p['title'])}</h3><p class="journal-authors">{authors}</p>
       <p class="journal-author-role">{t('Second & corresponding author','第二作者、通讯作者')}</p>

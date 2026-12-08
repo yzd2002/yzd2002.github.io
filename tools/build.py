@@ -10,7 +10,7 @@ AS.mkdir(exist_ok=True)
 # Text normalization keeps asset URLs stable across Windows and Linux checkouts.
 asset_versions = {name: sha256((AS/name).read_text(encoding='utf-8').encode('utf-8')).hexdigest()[:12]
                   for name in ('editorial.css', 'site.css', 'lab.css', 'site.js', 'wsdm.css', 'wsdm.js')}
-papers.sort(key=lambda p:(-p['year'],{'accepted':0,'proceedings':1,'workshop':2,'supplement':3,'preprint':4,'abstract':5}[p['category']]))
+papers.sort(key=lambda p:(-p['year'],{'accepted':0,'proceedings':1,'journal':2,'workshop':3,'supplement':4,'preprint':5,'abstract':6}[p['category']]))
 def put(name,data):
     f=ROOT/name
     f.parent.mkdir(parents=True,exist_ok=True)

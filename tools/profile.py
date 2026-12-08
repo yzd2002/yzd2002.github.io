@@ -1,0 +1,84 @@
+"""Generate the GitHub profile from the same bibliography as the website."""
+from pathlib import Path
+from content import papers, SCHOLAR, AUTHOR
+
+ROOT=Path(__file__).resolve().parents[1]
+WEB='https://yzd2002.github.io/'
+
+def record_link(p):
+    return WEB+'publications.html#'+p['id']
+
+def profile():
+    text=f'''# Zida Yang · 杨子达
+
+**AI research · Peking University**
+
+I am a Ph.D. student in Management Science and Information Systems at the **Guanghua School of Management, Peking University**. I study how AI systems use evidence, follow constraints, and act under uncertainty. My work connects reliable language models, retrieval and decision-making, and embodied intelligence.
+
+[Academic website]({WEB}) · [中文主页]({WEB}zh/) · [All research]({WEB}publications.html) · [Google Scholar]({SCHOLAR}) · [ACL Anthology]({AUTHOR}) · [Email](mailto:2401111090@stu.pku.edu.cn)
+
+## Research questions
+
+- **When should an AI answer be trusted?** Behavioral contracts, protocol-grounded verification, and evidence-based evaluation. [Explore reliable language models]({WEB}publications.html?topic=evidence).
+- **What evidence can a decision use?** Time-aware retrieval, evidence conservation, and explicit intervention mechanisms. [Explore retrieval and decisions]({WEB}publications.html?topic=retrieval).
+- **How does perception become reliable action?** Vision–language–action learning and geometrically consistent world models. [Explore embodied intelligence]({WEB}publications.html?topic=embodied).
+
+## Recent acceptances
+
+- **Sage Open** · *Evaluating Narrative Consistency and Authorship Attribution in AI Assisted Screenwriting*. Accepted **7 December 2026**; second and corresponding author. [Research details]({WEB}publications.html#sage-screenwriting). Journal context: **SSCI · 2025 JCR Q1**, Social Sciences, Interdisciplinary; JIF 2.4. [Dated metric source](https://www.iit.comillas.edu/publicacion/info_revista/en/669/SAGE_Open).
+- **AAAI 2027** · *Beyond Vote-NDCG*. First author. [Research details]({WEB}publications.html#beyond-vote).
+- **WSDM 2027 Findings** · Three first-author papers: [MechEdit-Agent]({WEB}publications.html#mechedit), [EXACT-Bench]({WEB}publications.html#exact), and [Copies Should Not Create Evidence]({WEB}publications.html#copies).
+
+These entries report acceptance; the complete records distinguish published papers, accepted work, preprints, and conference abstracts.
+
+## Selected published work
+
+**[EMER-Guard](https://aclanthology.org/2026.emnlp-main.1205/)** — EMNLP 2026 · Oral  
+Verify emergency instructions against protocols while measuring both missed hazards and unnecessary refusals. Co-first author and project lead.
+
+**[Beyond Static Grounding](https://aclanthology.org/2026.emnlp-main.1494/)** — EMNLP 2026 · Oral  
+Test whether a RAG system responds correctly when supporting evidence changes. Co-first and corresponding author.
+
+**[EvoVLA](https://aigeeksgroup.github.io/EvoVLA/)** — ECCV 2026  
+Study progress-aware learning for long-horizon robot manipulation. Co-first author.
+
+[![EvoVLA team experiment: a robot arm stacking blocks]({WEB}assets/evovla-stacking.gif)]({WEB}#robot-demo)
+
+*A real robot experiment from the collaborative EvoVLA project, shown at 3× speed. [Paper, code, model and data](https://aigeeksgroup.github.io/EvoVLA/). [Try the website’s interactive research explanations]({WEB}#lab).*
+
+## Complete research record
+
+<details>
+<summary><b>Browse all {len(papers)} entries, with author order and confirmed roles</b> · updated 8 December 2026</summary>
+
+'''
+    categories=[('accepted','Accepted work'),('proceedings','Published conference papers'),('journal','Published journal articles'),('workshop','Published workshop papers'),('supplement','Journal supplement'),('preprint','Preprints'),('abstract','Oral conference abstracts')]
+    for key,label in categories:
+        text+=f'### {label}\n\n'
+        for p in sorted((p for p in papers if p['category']==key),key=lambda p:-p['year']):
+            names=p['authors'].replace('Zida Yang','**Zida Yang**').replace('杨子达','**杨子达**')
+            text+=f'- **[{p["title"]}]({record_link(p)})**  \n  {names}. *{p["venue"]}*'
+            if p['presentation']: text+=' · '+p['presentation']
+            text+='.'
+            if p['role']: text+=' '+p['role']+'.'
+            if p.get('equal'): text+=' Equal contribution: '+', '.join(p['equal'])+'.'
+            if p.get('corresponding'): text+=' Corresponding author(s): '+', '.join(p['corresponding'])+'.'
+            text+='\n\n'
+    text+='''Author order follows the publication or supplied acceptance record. Equal-contribution and corresponding-author roles are stated only when confirmed. Journal quartiles are year- and category-specific; they are not used to label conference papers.
+
+</details>
+
+## Open research
+
+- [Semantic COUNT audit](https://github.com/yzd2002/semantic-aggregation-audit-icde2027): reproducible fidelity checks, complete execution costs, and replay of recorded results.
+- [EvoVLA](https://github.com/AIGeeksGroup/EvoVLA) and [MobileVLA-R1](https://github.com/AIGeeksGroup/MobileVLA-R1): collaborative research on embodied intelligence.
+- [Geometry-consistent world models](https://github.com/AIGeeksGroup/Awesome-GC-VWM): a structured research reading list.
+
+I welcome conversations about trustworthy AI, retrieval, and embodied intelligence — especially where a clear research question can become a testable system.
+'''
+    return text
+
+if __name__=='__main__':
+    target=ROOT/'profile'/'README.md'
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(profile(),encoding='utf-8',newline='\n')

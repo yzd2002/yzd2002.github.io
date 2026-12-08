@@ -3,6 +3,7 @@ from html import escape
 from content import SCHOLAR, AUTHOR, ORCID
 from research_metadata import TOPICS, READING
 from journal_context import journal_context
+from authorship import author_markup, authorship_markup
 
 
 def publications(zh, papers, assets):
@@ -12,6 +13,7 @@ def publications(zh, papers, assets):
     categories = {
         'accepted': t('Accepted', '已录用'),
         'proceedings': t('Conference papers', '会议论文'),
+        'journal': t('Journal articles', '期刊论文'),
         'workshop': t('Workshop papers', '工作坊论文'),
         'supplement': t('Journal supplements', '期刊增刊'),
         'preprint': t('Preprints', '预印本'),
@@ -35,38 +37,41 @@ def publications(zh, papers, assets):
       <button type="button" id="reset-filters">{t('Reset filters','重置筛选')}</button>
       <p class="library-key">{t('Accepted work, published papers, preprints, and abstracts are labeled separately.','已录用、已发表、预印本与会议摘要分别标注。')}</p>
     </aside>'''
-    roles = {'Co-first & corresponding author':'共同第一作者、通讯作者', 'Co-first author':'共同第一作者', 'First author':'第一作者', 'Co-first author · Project lead':'共同第一作者 · 项目负责人', 'First author · Project lead':'第一作者 · 项目负责人', 'Second & corresponding author':'第二作者、通讯作者'}
+    roles = {'Co-first & corresponding author':'共同第一作者、通讯作者', 'Co-first author':'共同第一作者', 'First author':'第一作者', 'Co-first author · Project lead':'共同第一作者 · 项目负责人', 'First author · Project lead':'第一作者 · 项目负责人', 'Second & corresponding author':'第二作者、通讯作者', 'First & corresponding author':'第一作者、通讯作者'}
     rows = ''
     for p in papers:
         topic_keys, en, cn = READING[p['id']]
-        by = ', '.join('<strong>Zida Yang</strong>' if author == 'Zida Yang' else e(author) for author in p['authors'].split(', '))
+        by = author_markup(p)
+        author_notes = authorship_markup(p, zh)
         role = roles.get(p['role'], p['role']) if zh else p['role']
         role_html = f'<span class="role">{e(role)}</span>' if role else ''
         oral = f'<span class="presentation">{t("Oral", "口头报告 Oral")}</span>' if p['presentation'] == 'Oral' else ''
         title = a(p['url'], p['title'], '') if p['url'] else e(p['title'])
-        labels = {'Record':t('Publication','成果记录'), 'Paper':t('Paper','论文'), 'Code':t('Code','代码'), 'Dataset':t('Dataset','数据集'), 'Reading list':t('Reading list','阅读清单'), 'Journal':t('Journal','期刊官网')}
+        labels = {'Record':t('Publication','成果记录'), 'Paper':t('Paper','论文'), 'Code':t('Code','代码'), 'Dataset':t('Dataset','数据集'), 'Reading list':t('Reading list','阅读清单'), 'Journal':t('Journal','期刊官网'), 'Issue contents':t('Issue contents','当期目录')}
         links = ([('Record', p['url'])] if p['url'] else []) + list(p['links'])
         links_html = ''.join(a(url, labels.get(label,label)) for label,url in links)
         note = p['cn'] if zh else p['note']
         detail = f'<details class="paper-detail"><summary>{t("Method & scope", "方法与适用范围")}</summary><p>{e(note)}</p></details>' if note else ''
         tags = ''.join(f'<span>{TOPICS[key][int(zh)]}</span>' for key in topic_keys)
         acceptance = f'<p class="acceptance-date">{t("Accepted on", "录用日期")} <time datetime="{p["accepted_on"]}">{p["accepted_on"]}</time> · {t("Awaiting publication", "待正式发表")}</p>' if p.get('accepted_on') else ''
+        publication_date = f'<p class="publication-date">{t("Publication date in CNKI", "知网所列发表日期")} · <time datetime="{p["published_on"]}">{p["published_on"]}</time></p>' if p.get('published_on') else ''
+        english_title = f'<p class="translated-title" lang="en">{e(p["title_en"])}</p>' if p.get('title_en') and not zh else ''
         context = journal_context(zh) if p.get('journal') == 'sage-open' else ''
         cite = ''
         bibpath = assets/'citations'/(p['id']+'.bib')
         if bibpath.is_file():
             cite = f'<details class="cite"><summary>{t("Cite this paper","引用此文")}</summary><pre>{e(bibpath.read_text(encoding="utf-8").strip())}</pre><button class="copy-citation" type="button" hidden>{t("Copy BibTeX","复制 BibTeX")}</button>{a(pre+"assets/citations/"+p["id"]+".bib",t("Open .bib","查看 .bib"))}<span class="feedback" role="status"></span></details>'
-        rows += f'''<article class="paper" id="{e(p['id'])}" data-cat="{p['category']}" data-topics="{' '.join(topic_keys)}">
+        rows += f'''<article class="paper" id="{e(p['id'])}" data-cat="{p['category']}" data-topics="{' '.join(topic_keys)}" data-search="{e(p.get('authors_en',''))}">
           <div class="meta"><span>{p['year']}</span><small>{categories[p['category']]}</small></div>
           <div class="record"><div class="venue">{e(p['venue'])}{(' · '+t('Accepted','已录用')) if p['category']=='accepted' else ''}{oral}</div>
-          <h3 lang="en">{title}</h3><p class="by">{by}</p>{role_html}{acceptance}
+          <h3 lang="{p.get('language','en')}">{title}</h3>{english_title}<p class="by">{by}</p>{role_html}{author_notes}{acceptance}{publication_date}
           <p class="research-takeaway">{e(cn if zh else en)}</p><div class="paper-topics">{tags}</div>
           <div class="inline paper-links">{links_html}{a('#'+p['id'],t('Permalink','固定链接'))}</div>{detail}{cite}{context}</div></article>'''
     return f'''<div class="lib-hero"><div class="wrap"><p class="eyebrow">{t('THE RESEARCH LIBRARY','研究目录')}</p>
       <h1>{t('Research library.','研究与成果。')}</h1>
       <p>{t('Explore the questions, methods, and evidence behind my work.','从研究问题到方法与证据，了解我正在探索的方向。')}</p>
       <div class="library-sources">{a(SCHOLAR,'Google Scholar')}{a(AUTHOR,'ACL Anthology')}{a(ORCID,'ORCID')}</div>
-      <div class="library-intro-line"><span>{t('Publications & preprints','论文与预印本')}</span><span>{t('2023–2027 · Accepted work included','2023–2027 · 含已录用成果')}</span></div></div></div>
+      <div class="library-intro-line"><span>{t('Author order follows the source. Confirmed author roles are stated explicitly.','作者按原文顺序列示；已核实的同等贡献和通讯作者单独注明。')}</span><span>{t('Updated 8 Dec 2026','更新于 2026.12.08')}</span></div></div></div>
       <section class="wrap library-layout">{tools}<div class="library-main">
       <div class="library-toolbar"><p id="matches" aria-live="polite">{t(str(len(papers))+' records','共 '+str(len(papers))+' 项成果')}</p><div><button id="compact-view" aria-pressed="false" type="button" hidden>{t('Compact view','精简视图')}</button><button id="print-index" class="print-button" type="button" hidden>{t('Print','打印')}</button></div></div>
       <div id="records">{rows}</div><p id="empty" hidden>{t('No matching work. Reset the filters or try another keyword.','没有匹配成果，请重置筛选或尝试其他关键词。')}</p></div></section>'''

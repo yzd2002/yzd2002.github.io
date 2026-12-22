@@ -19,7 +19,7 @@ The publication dates above supersede dates manually entered in the old student 
 
 | Record | Equal contribution | Corresponding author(s) | Source |
 | --- | --- | --- | --- |
-| SEAL-PR | Zida Yang, Guquan You | Yu Zheng | [PDF p. 1](https://aclanthology.org/2026.aacl-short.30.pdf) |
+| SEAL-PR | Zida Yang, Guquan You | Yu Zheng | [PDF p. 1](https://aclanthology.org/2026.aacl-long.289.pdf) |
 | Prompt Rewrites | — | Yu Zheng | [PDF p. 1](https://aclanthology.org/2026.findings-aacl.136.pdf) |
 | EMER-Guard | Zida Yang, Guquan You | Yu Zheng | [PDF p. 1](https://aclanthology.org/2026.emnlp-main.1205.pdf) |
 | Beyond Static Grounding | Weiqing Zeng, Zida Yang | Zida Yang | [PDF p. 1](https://aclanthology.org/2026.emnlp-main.1494.pdf) |

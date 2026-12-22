@@ -6,7 +6,7 @@ See docs/bibliography-audit-2026-12-08.md for source scope.
 AUTHORSHIP = {
     'sage-screenwriting': dict(corresponding=['Zida Yang']),
     'sage-pair': dict(corresponding=['Cong Wang']),
-    '2026.aacl-short.30': dict(equal=['Zida Yang','Guquan You'], corresponding=['Yu Zheng']),
+    '2026.aacl-long.289': dict(equal=['Zida Yang','Guquan You'], corresponding=['Yu Zheng']),
     '2026.findings-aacl.136': dict(corresponding=['Yu Zheng']),
     '2026.emnlp-main.1205': dict(equal=['Zida Yang','Guquan You'], corresponding=['Yu Zheng']),
     '2026.emnlp-main.1494': dict(equal=['Weiqing Zeng','Zida Yang'], corresponding=['Zida Yang']),

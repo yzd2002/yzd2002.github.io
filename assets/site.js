@@ -275,7 +275,7 @@ if (filters) {
     languageLink.href = translation.href;
   }
   function revealAnchor() {
-    const target = records.find(node => '#'+node.id === location.hash);
+    const target = document.getElementById(location.hash.slice(1))?.closest('.paper');
     if (!target) return;
     if (target?.hidden) {
       search.value = ''; topic = type.value = 'all'; update();

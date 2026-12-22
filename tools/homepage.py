@@ -70,7 +70,7 @@ def homepage(zh, papers, repos):
 
     # The research map provides a quick reading path before the deeper exhibits.
     directions = [
-      ('evidence','01',t('Reliable language models','可靠语言模型'),t('When should an answer be trusted?','一个回答，何时值得信任？'),t('Behavioral contracts, evidence audits, and evaluation protocols that make model failures inspectable.','通过行为契约、证据审计与评测协议，让模型的失效方式可被检查。'),[('EMER-Guard','2026.emnlp-main.1205'),('SEAL-PR','2026.aacl-short.30')]),
+      ('evidence','01',t('Reliable language models','可靠语言模型'),t('When should an answer be trusted?','一个回答，何时值得信任？'),t('Behavioral contracts, evidence audits, and evaluation protocols that make model failures inspectable.','通过行为契约、证据审计与评测协议，让模型的失效方式可被检查。'),[('EMER-Guard','2026.emnlp-main.1205'),('SEAL-PR','2026.aacl-long.289')]),
       ('retrieval','02',t('Retrieval & decisions','检索与决策'),t('What evidence can a decision use?','一个决策，能使用哪些证据？'),t('Time-aware retrieval, evidence conservation, and adaptation or planning under explicit constraints.','研究时间感知检索、证据守恒，以及明确约束下的适应与规划。'),[('EXACT-Bench','exact'),('SAGE-PAIR','sage-pair')]),
       ('embodied','03',t('Embodied intelligence','具身智能'),t('How does perception become reliable action?','如何从感知走向可靠行动？'),t('Vision–language–action learning and geometric world models that connect reasoning to physical tasks.','通过视觉语言动作学习与几何世界模型，连接推理和物理任务。'),[('EvoVLA','evovla'),('MobileVLA-R1','mobile')]),
     ]

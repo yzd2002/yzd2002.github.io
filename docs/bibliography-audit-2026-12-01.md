@@ -12,7 +12,7 @@ The live Google Scholar profile was read with 100 results per page. It displayed
 | [Evovla: Self-evolving vision-language-action model](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:u-x6o8ySG0sC) | [Included](https://yzd2002.github.io/publications.html#evovla) |
 | [SAGE-PAIR: Source-Pretrained Routed Residual Adaptation for Sparse-Feedback Recommendation](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:LkGwnXOMwfcC) | [Included](https://yzd2002.github.io/publications.html#sage-pair) |
 | [Prompt Rewrites Are Semantic Actions: Testing Whether Language Models Obey Typed Operator Laws](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:ufrVoPGSRksC) | [Included](https://yzd2002.github.io/publications.html#2026.findings-aacl.136) |
-| [SEAL-PR: Scientific Evidence-Audited and Locally Isolated Peer Review under Untrusted Manuscripts](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:WF5omc3nYNoC) | [Included](https://yzd2002.github.io/publications.html#2026.aacl-short.30) |
+| [SEAL-PR: Scientific Evidence-Audited and Locally Isolated Peer Review under Untrusted Manuscripts](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:WF5omc3nYNoC) | [Included](https://yzd2002.github.io/publications.html#2026.aacl-long.289) |
 | [Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:_FxGoFyzp5QC) | [Whole proceedings, excluded](https://aclanthology.org/2026.groundlm-1.0/) |
 | [Beyond Static Grounding: Behavioral Contracts for Trustworthy Retrieval-Augmented Generation](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:YsMSGLbcyi4C) | [Included](https://yzd2002.github.io/publications.html#2026.emnlp-main.1494) |
 | [EMER-Guard: Protocol-Grounded Verification for LLM Emergency Instructions](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0XE_GW4AAAAJ&pagesize=100&citation_for_view=0XE_GW4AAAAJ:W7OEmFMy1HYC) | [Included](https://yzd2002.github.io/publications.html#2026.emnlp-main.1205) |
@@ -30,7 +30,7 @@ The website additionally includes four author-confirmed accepted papers (AAAI 20
 ## Primary-source checks
 
 - [SAGE-PAIR](https://arxiv.org/abs/2611.09728): title, five-author order, 6 November 2026 preprint date, abstract and PDF.
-- [SEAL-PR PDF](https://aclanthology.org/2026.aacl-short.30.pdf): Zida Yang is co-first author and project lead.
+- [SEAL-PR PDF](https://aclanthology.org/2026.aacl-long.289.pdf): Zida Yang is co-first author and project lead.
 - [Prompt Rewrites PDF](https://aclanthology.org/2026.findings-aacl.136.pdf): Zida Yang is first author and project lead.
 - [ACL author page](https://aclanthology.org/people/zida-yang/): all eight authored articles and ORCID 0009-0000-2386-2533.
 - GroundLM article pages support concise descriptions of Lifecycle Faithfulness, CoSched-Cert and DION-Bench. The guarantees and limits of their results are not replaced with universal claims.

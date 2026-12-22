@@ -61,8 +61,10 @@ def publications(zh, papers, assets):
         bibpath = assets/'citations'/(p['id']+'.bib')
         if bibpath.is_file():
             cite = f'<details class="cite"><summary>{t("Cite this paper","引用此文")}</summary><pre>{e(bibpath.read_text(encoding="utf-8").strip())}</pre><button class="copy-citation" type="button" hidden>{t("Copy BibTeX","复制 BibTeX")}</button>{a(pre+"assets/citations/"+p["id"]+".bib",t("Open .bib","查看 .bib"))}<span class="feedback" role="status"></span></details>'
+        # The publisher moved SEAL-PR to the long-paper volume. Keep incoming links working.
+        legacy_anchor = '<span id="2026.aacl-short.30"></span>' if p['id'] == '2026.aacl-long.289' else ''
         rows += f'''<article class="paper" id="{e(p['id'])}" data-cat="{p['category']}" data-topics="{' '.join(topic_keys)}" data-search="{e(p.get('authors_en',''))}">
-          <div class="meta"><span>{p['year']}</span><small>{categories[p['category']]}</small></div>
+          <div class="meta">{legacy_anchor}<span>{p['year']}</span><small>{categories[p['category']]}</small></div>
           <div class="record"><div class="venue">{e(p['venue'])}{(' · '+t('Accepted','已录用')) if p['category']=='accepted' else ''}{oral}</div>
           <h3 lang="{p.get('language','en')}">{title}</h3>{english_title}<p class="by">{by}</p>{role_html}{author_notes}{acceptance}{publication_date}
           <p class="research-takeaway">{e(cn if zh else en)}</p><div class="paper-topics">{tags}</div>

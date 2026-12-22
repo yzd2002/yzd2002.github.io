@@ -49,7 +49,7 @@ Study progress-aware learning for long-horizon robot manipulation. Co-first auth
 ## Complete research record
 
 <details>
-<summary><b>Browse all {len(papers)} entries, with author order and confirmed roles</b> · updated 8 December 2026</summary>
+<summary><b>Browse all {len(papers)} entries, with author order and confirmed roles</b> · updated 22 December 2026</summary>
 
 '''
     categories=[('accepted','Accepted work'),('proceedings','Published conference papers'),('journal','Published journal articles'),('workshop','Published workshop papers'),('supplement','Journal supplement'),('preprint','Preprints'),('abstract','Oral conference abstracts')]

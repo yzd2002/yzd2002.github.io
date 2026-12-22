@@ -20,7 +20,7 @@ READING = {
     'mechedit': (('retrieval',), 'Compare declared emergency interventions through an auditable, mechanism-editable event twin.', '通过可审计、可编辑机制的事件孪生，比较显式声明的应急干预方案。'),
     'exact': (('retrieval',), 'Separate when a fact applies from when its evidence becomes available, and test for hindsight leakage.', '区分事实生效时间与证据可得时间，检验检索系统是否使用了当时尚未知晓的信息。'),
     'copies': (('retrieval','evidence'), 'Preserve distinct evidence without letting duplicate or overlapping documents manufacture support.', '保留独有证据，避免重复或部分重叠的文档人为增加支持强度。'),
-    '2026.aacl-short.30': (('evidence',), 'Isolate manuscript instructions from scientific evidence, and bind AI-review critiques to admissible spans.', '隔离稿件中的指令与科学证据，使 AI 评审意见对应经过筛查的证据片段。'),
+    '2026.aacl-long.289': (('evidence',), 'Isolate manuscript instructions from scientific evidence, and bind AI-review critiques to admissible spans.', '隔离稿件中的指令与科学证据，使 AI 评审意见对应经过筛查的证据片段。'),
     '2026.findings-aacl.136': (('evidence',), 'Treat prompt rewrites as explicit output transformations; measure correctness and transformation consistency separately.', '将提示改写视为显式的输出变换，分别检验答案正确性与变换一致性。'),
     '2026.emnlp-main.1205': (('evidence',), 'Verify emergency instructions against protocol-grounded hazards while measuring unnecessary refusals.', '依据应急规程识别指令风险，同时衡量对安全建议的误拦。'),
     '2026.emnlp-main.1494': (('evidence','retrieval'), 'Test whether RAG answers respond correctly to removed, conflicting, reordered, or distracting evidence.', '通过删除、冲突、重排与干扰证据，检验 RAG 回答的行为是否符合预期。'),

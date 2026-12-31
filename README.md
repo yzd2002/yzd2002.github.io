@@ -20,7 +20,7 @@ EvoVLA video and model figures are credited to the [team project](https://aigeek
 
 - Added Beyond Vote-NDCG with AAAI 2027 acceptance and author order supplied by the author. Its summary is based on the supplied manuscript. The anonymous submission and review materials are not distributed by this site; no public paper URL has been invented.
 - WSDM 2027 Findings entries preserve the author-supplied acceptance status. The three papers' full author lists, first-author credit, and research summaries were updated from the author's CMT submission summaries on December 1, 2026. The official [WSDM call](https://wsdm-conference.org/2027/cffp.html) distinguishes the submission track from the Findings publication track; a Main Track submission is not reported as a main-track acceptance. Conference abstracts, workshops, preprints, and proceedings remain separate categories.
-- Preserved Oral labels for EMNLP, GroundLM, and INDL-9 entries, as confirmed by the author.
+- The EMNLP main conference entries distinguish posters and virtual presentation. GroundLM oral papers and INDL-9 oral abstracts retain their separate categories.
 - EMER-Guard's co-first-author and project-leader credit is verified against the [published PDF](https://aclanthology.org/2026.emnlp-main.1205.pdf). Beyond Static Grounding's co-first and corresponding-author credit is verified against its [published PDF](https://aclanthology.org/2026.emnlp-main.1494.pdf).
 - Updated the public repository directory, including the semantic COUNT audit artifact and the T3 Code fork. A repository name containing a conference name is not treated as acceptance evidence.
 
@@ -43,9 +43,13 @@ The research library supports topic, publication-type and keyword filters, share
 
 The homepage introduces three research directions with representative papers, direct academic profile links, and concise contribution summaries. Publication titles and author order remain authoritative; topic groupings are editorial reading aids. Mobile layouts prioritize identity, research links and current work before the animated constellation. Visual motion remains pausable and honors system reduced-motion settings.
 
-## Sage Open update — 8 December 2026
+## Publication update, 31 December 2026
 
-Added the new Sage Open acceptance to both homepages and research libraries, with the complete author order, second/corresponding-author credit and 7 December acceptance date. A dated journal card presents SSCI indexing, JCR Q1 (2025, Social Sciences, Interdisciplinary) and JIF 2.4 with source links. See the [verification note](docs/sage-open-2026-12-08.md) for sources and scope. The audited library contains **24 records**, including two Chinese journal articles added during the completeness review. Journal context is maintained in `tools/journal_context.py`; private manuscript and acceptance correspondence are not published.
+[Sage Open 16(4)](https://doi.org/10.1177/21582440261518235) published the screenwriting article online on 29 December 2026. The [publisher deposit](https://api.crossref.org/works/10.1177/21582440261518235) records its DOI, author order and online date. The 2025 JCR context is documented in the [journal note](docs/sage-open-2026-12-08.md).
+
+The bilingual index contains **24 distinct records**, including **3 published journal articles** and **4 accepted conference papers**. The journal revision of the video world model survey shares one entry with the SSRN preprint. A revision request is not an acceptance.
+
+Run `python tools/profile.py` after rebuilding the site. The generated `profile/README.md` is also used in the [GitHub profile repository](https://github.com/yzd2002/yzd2002).
 
 ## Publication maintenance
 

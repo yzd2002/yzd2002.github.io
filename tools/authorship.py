@@ -1,9 +1,10 @@
 """Author roles transcribed from title pages, not inferred from author position.
 
-Reviewed 2026-12-08. Empty/missing fields mean not independently confirmed.
+Reviewed 2026-12-31. Empty/missing fields mean not independently confirmed.
 See docs/bibliography-audit-2026-12-08.md for source scope.
 """
 AUTHORSHIP = {
+    'beyond-vote': dict(equal=['Zida Yang','Guquan You'], corresponding=['Jiexin Zheng'], role='Co-first author · Project lead'),
     'sage-screenwriting': dict(corresponding=['Zida Yang']),
     'sage-pair': dict(corresponding=['Cong Wang']),
     '2026.aacl-long.289': dict(equal=['Zida Yang','Guquan You'], corresponding=['Yu Zheng']),
@@ -47,3 +48,9 @@ def authorship_markup(p, zh):
             names=', '.join(p[key])
             rows.append(f'<span><b>{cn if zh else en}:</b> {escape(names)}</span>')
     return '<div class="authorship-notes">'+''.join(rows)+'</div>' if rows else ''
+
+
+def talk_label(p, zh):
+    labels={'Oral': ('Oral', '口头报告'), 'Poster': ('Poster', '海报展示'), 'Virtual presentation': ('Virtual presentation', '线上展示')}
+    label=labels.get(p.get('presentation'))
+    return f'<span class="presentation">{label[int(zh)]}</span>' if label else ''

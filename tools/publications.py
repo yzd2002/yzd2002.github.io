@@ -3,7 +3,7 @@ from html import escape
 from content import SCHOLAR, AUTHOR, ORCID
 from research_metadata import TOPICS, READING
 from journal_context import journal_context
-from authorship import author_markup, authorship_markup
+from authorship import author_markup, authorship_markup, talk_label
 
 
 def publications(zh, papers, assets):
@@ -45,7 +45,7 @@ def publications(zh, papers, assets):
         author_notes = authorship_markup(p, zh)
         role = roles.get(p['role'], p['role']) if zh else p['role']
         role_html = f'<span class="role">{e(role)}</span>' if role else ''
-        oral = f'<span class="presentation">{t("Oral", "口头报告 Oral")}</span>' if p['presentation'] == 'Oral' else ''
+        oral = talk_label(p, zh)
         title = a(p['url'], p['title'], '') if p['url'] else e(p['title'])
         labels = {'Record':t('Publication','成果记录'), 'Paper':t('Paper','论文'), 'Code':t('Code','代码'), 'Dataset':t('Dataset','数据集'), 'Reading list':t('Reading list','阅读清单'), 'Journal':t('Journal','期刊官网'), 'Issue contents':t('Issue contents','当期目录')}
         links = ([('Record', p['url'])] if p['url'] else []) + list(p['links'])
@@ -53,8 +53,11 @@ def publications(zh, papers, assets):
         note = p['cn'] if zh else p['note']
         detail = f'<details class="paper-detail"><summary>{t("Method & scope", "方法与适用范围")}</summary><p>{e(note)}</p></details>' if note else ''
         tags = ''.join(f'<span>{TOPICS[key][int(zh)]}</span>' for key in topic_keys)
-        acceptance = f'<p class="acceptance-date">{t("Accepted on", "录用日期")} <time datetime="{p["accepted_on"]}">{p["accepted_on"]}</time> · {t("Awaiting publication", "待正式发表")}</p>' if p.get('accepted_on') else ''
-        publication_date = f'<p class="publication-date">{t("Publication date in CNKI", "知网所列发表日期")} · <time datetime="{p["published_on"]}">{p["published_on"]}</time></p>' if p.get('published_on') else ''
+        acceptance = f'<p class="acceptance-date">{t("Accepted on", "录用日期")} <time datetime="{p["accepted_on"]}">{p["accepted_on"]}</time> · {t("Awaiting publication", "待正式发表")}</p>' if p.get('accepted_on') and p['category']=='accepted' else ''
+        if p.get('revision_note'):
+            acceptance = f'<p class="publication-date">{e(p["revision_note"][int(zh)])}</p>'
+        date_label = t('Published online','在线发表') if p.get('date_source')=='Sage Open' else t('Publication date in CNKI','知网所列发表日期')
+        publication_date = f'<p class="publication-date">{date_label} · <time datetime="{p["published_on"]}">{p["published_on"]}</time></p>' if p.get('published_on') else ''
         english_title = f'<p class="translated-title" lang="en">{e(p["title_en"])}</p>' if p.get('title_en') and not zh else ''
         context = journal_context(zh) if p.get('journal') == 'sage-open' else ''
         cite = ''
@@ -73,7 +76,7 @@ def publications(zh, papers, assets):
       <h1>{t('Research library.','研究与成果。')}</h1>
       <p>{t('Explore the questions, methods, and evidence behind my work.','从研究问题到方法与证据，了解我正在探索的方向。')}</p>
       <div class="library-sources">{a(SCHOLAR,'Google Scholar')}{a(AUTHOR,'ACL Anthology')}{a(ORCID,'ORCID')}</div>
-      <div class="library-intro-line"><span>{t('Author order follows the source. Confirmed author roles are stated explicitly.','作者按原文顺序列示；已核实的同等贡献和通讯作者单独注明。')}</span><span>{t('Updated 8 Dec 2026','更新于 2026.12.08')}</span></div></div></div>
+      <div class="library-intro-line"><span>{t('Author order follows the source. Confirmed author roles are stated explicitly.','作者按原文顺序列示；已核实的同等贡献和通讯作者单独注明。')}</span><span>{t('Updated 31 Dec 2026','更新于 2026.12.31')}</span></div></div></div>
       <section class="wrap library-layout">{tools}<div class="library-main">
       <div class="library-toolbar"><p id="matches" aria-live="polite">{t(str(len(papers))+' records','共 '+str(len(papers))+' 项成果')}</p><div><button id="compact-view" aria-pressed="false" type="button" hidden>{t('Compact view','精简视图')}</button><button id="print-index" class="print-button" type="button" hidden>{t('Print','打印')}</button></div></div>
       <div id="records">{rows}</div><p id="empty" hidden>{t('No matching work. Reset the filters or try another keyword.','没有匹配成果，请重置筛选或尝试其他关键词。')}</p></div></section>'''

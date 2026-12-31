@@ -13,9 +13,9 @@ def profile():
 
 **AI research · Peking University**
 
-I am a Ph.D. student in Management Science and Information Systems at the **Guanghua School of Management, Peking University**. I study how AI systems use evidence, follow constraints, and act under uncertainty. My work connects reliable language models, retrieval and decision-making, and embodied intelligence.
+I am a Ph.D. student in Management Science and Information Systems at the **Guanghua School of Management, Peking University**. I turn domain theories into rules for training and evaluating language models. I study how models weigh evidence, revise decisions and track progress in the physical world.
 
-[Academic website]({WEB}) · [中文主页]({WEB}zh/) · [All research]({WEB}publications.html) · [Google Scholar]({SCHOLAR}) · [ACL Anthology]({AUTHOR}) · [Email](mailto:2401111090@stu.pku.edu.cn)
+[Academic website]({WEB}) · [中文主页]({WEB}zh/) · [All research]({WEB}publications.html) · [Google Scholar]({SCHOLAR}) · [ACL Anthology]({AUTHOR}) · [OpenReview](https://openreview.net/profile?id=~Zida_Yang1) · [ORCID](https://orcid.org/0009-0000-2386-2533) · [Email](mailto:2401111090@stu.pku.edu.cn)
 
 ## Research questions
 
@@ -23,23 +23,22 @@ I am a Ph.D. student in Management Science and Information Systems at the **Guan
 - **What evidence can a decision use?** Time-aware retrieval, evidence conservation, and explicit intervention mechanisms. [Explore retrieval and decisions]({WEB}publications.html?topic=retrieval).
 - **How does perception become reliable action?** Vision–language–action learning and geometrically consistent world models. [Explore embodied intelligence]({WEB}publications.html?topic=embodied).
 
-## Recent acceptances
+## Recent publications and decisions
 
-- **Sage Open** · *Evaluating Narrative Consistency and Authorship Attribution in AI Assisted Screenwriting*. Accepted **7 December 2026**; second and corresponding author. [Research details]({WEB}publications.html#sage-screenwriting). Journal context: **SSCI · 2025 JCR Q1**, Social Sciences, Interdisciplinary; JIF 2.4. [Dated metric source](https://www.iit.comillas.edu/publicacion/info_revista/en/669/SAGE_Open).
-- **AAAI 2027** · *Beyond Vote-NDCG*. First author. [Research details]({WEB}publications.html#beyond-vote).
-- **WSDM 2027 Findings** · Three first-author papers: [MechEdit-Agent]({WEB}publications.html#mechedit), [EXACT-Bench]({WEB}publications.html#exact), and [Copies Should Not Create Evidence]({WEB}publications.html#copies).
-
-These entries report acceptance; the complete records distinguish published papers, accepted work, preprints, and conference abstracts.
+- **[Sage Open 16(4)](https://doi.org/10.1177/21582440261518235)** · Published online **29 December 2026**. I am the second and corresponding author of [Evaluating Narrative Consistency and Authorship Attribution in AI Assisted Screenwriting]({WEB}publications.html#sage-screenwriting). [2025 JCR Q1, Social Sciences, Interdisciplinary](https://www.iit.comillas.edu/publicacion/info_revista/en/669/SAGE_Open).
+- **IJCV** · Major revision requested for the journal version of our [video world models survey]({WEB}publications.html#geometry). The public version is an SSRN preprint.
+- **AAAI 2027** · [Beyond Vote-NDCG]({WEB}publications.html#beyond-vote) accepted. Co-first author and project lead.
+- **WSDM 2027 Findings** · Three first-author papers accepted. [MechEdit-Agent]({WEB}publications.html#mechedit), [EXACT-Bench]({WEB}publications.html#exact) and [Copies Should Not Create Evidence]({WEB}publications.html#copies).
 
 ## Selected published work
 
-**[EMER-Guard](https://aclanthology.org/2026.emnlp-main.1205/)** — EMNLP 2026 · Oral  
+**[EMER-Guard](https://aclanthology.org/2026.emnlp-main.1205/)** — EMNLP 2026 · Poster<br>
 Verify emergency instructions against protocols while measuring both missed hazards and unnecessary refusals. Co-first author and project lead.
 
-**[Beyond Static Grounding](https://aclanthology.org/2026.emnlp-main.1494/)** — EMNLP 2026 · Oral  
+**[Beyond Static Grounding](https://aclanthology.org/2026.emnlp-main.1494/)** — EMNLP 2026 · Virtual presentation<br>
 Test whether a RAG system responds correctly when supporting evidence changes. Co-first and corresponding author.
 
-**[EvoVLA](https://aigeeksgroup.github.io/EvoVLA/)** — ECCV 2026  
+**[EvoVLA](https://aigeeksgroup.github.io/EvoVLA/)** — ECCV 2026<br>
 Study progress-aware learning for long-horizon robot manipulation. Co-first author.
 
 [![EvoVLA team experiment: a robot arm stacking blocks]({WEB}assets/evovla-stacking.gif)]({WEB}#robot-demo)
@@ -49,7 +48,7 @@ Study progress-aware learning for long-horizon robot manipulation. Co-first auth
 ## Complete research record
 
 <details>
-<summary><b>Browse all {len(papers)} entries, with author order and confirmed roles</b> · updated 22 December 2026</summary>
+<summary><b>Browse all {len(papers)} entries, with author order and confirmed roles</b> · updated 31 December 2026</summary>
 
 '''
     categories=[('accepted','Accepted work'),('proceedings','Published conference papers'),('journal','Published journal articles'),('workshop','Published workshop papers'),('supplement','Journal supplement'),('preprint','Preprints'),('abstract','Oral conference abstracts')]
@@ -57,7 +56,9 @@ Study progress-aware learning for long-horizon robot manipulation. Co-first auth
         text+=f'### {label}\n\n'
         for p in sorted((p for p in papers if p['category']==key),key=lambda p:-p['year']):
             names=p['authors'].replace('Zida Yang','**Zida Yang**').replace('杨子达','**杨子达**')
-            text+=f'- **[{p["title"]}]({record_link(p)})**  \n  {names}. *{p["venue"]}*'
+            text+=f'- **[{p["title"]}]({record_link(p)})**<br>\n  {names}. *{p["venue"]}*'
+            if p['id']=='sage-screenwriting': text+=' · [Published 29 Dec 2026](https://doi.org/10.1177/21582440261518235)'
+            if p.get('revision_note'): text+=' · IJCV major revision requested'
             if p['presentation']: text+=' · '+p['presentation']
             text+='.'
             if p['role']: text+=' '+p['role']+'.'

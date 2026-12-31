@@ -3,7 +3,7 @@ from authorship import talk_label
 from html import escape
 from research_lab import research_lab
 from wsdm_showcase import wsdm_showcase
-from content import GITHUB, SCHOLAR, AUTHOR, GH, ORCID
+from content import overview_group, GITHUB, SCHOLAR, AUTHOR, GH, ORCID
 from journal_context import sage_feature
 
 def link(url, text, cls=''):
@@ -43,7 +43,7 @@ def homepage(zh, papers, repos):
     hero = f'''<section class="hero wrap"><div class="hero-copy">
     <div class="identity"><img src="{pre}assets/zida-yang.jpg" alt="{t('Zida Yang','杨子达')}" width="60" height="60"><div><span class="eyebrow">PEKING UNIVERSITY</span><span>{t('Ph.D. student · Guanghua School of Management','光华管理学院 · 博士研究生')}</span></div></div>
     <h1>Zida Yang<span lang="zh">杨子达</span></h1><p class="hero-statement">{t('Building AI<br><span>worth trusting.</span>','让人工智能<br><span>更值得信任。</span>')}</p>
-    <p class="hero-description">{t('I turn domain theory into decision rules for language models. I study how a model weighs evidence, when it should change its mind and how an agent knows a task is complete.','我研究面向特定领域的理论增强推理，把领域理论转化为模型可以执行和检验的规则。模型如何权衡证据？何时应该改变判断？智能体怎样确认任务已经完成？')}</p>
+    <p class="hero-description">{t('I turn theories of human choice into rules that AI systems can learn and test. I study how people weigh evidence, how decisions change with context and how to tell when a model has learned the wrong lesson.','我研究如何用领域理论增强 AI 的决策能力。人们依据什么做选择？情境改变时，哪些判断应该跟着变？我把这些问题写成模型可以学习的规则，再设计实验，检验它究竟学到了什么。')}</p>
     <div class="actions">{link('#research-atlas',icon('book')+t('Explore research','探索研究'),'btn')}{link(pub,t('All publications','全部成果'),'btn btn-secondary')}</div>
     <div class="profile-links" aria-label="{t('Academic profiles and contact','学术资料与联系')}">{link(SCHOLAR,'Google Scholar')}{link(GITHUB,'GitHub')}{link(ORCID,'ORCID')}{link('https://openreview.net/profile?id=~Zida_Yang1','OpenReview')}{link('mailto:2401111090@stu.pku.edu.cn',t('Email','邮件'))}</div>
     <p class="hero-footnote">{t('Management Science & Information Systems · Ph.D. since 2024','管理科学与信息系统 · 2024 级博士研究生')}</p></div>
@@ -87,7 +87,7 @@ def homepage(zh, papers, repos):
         ('Semantic COUNT audit',GH+'yzd2002/semantic-aggregation-audit-icde2027',t('Reproducible artifact','可复现实验'),t('Batch-fidelity checks, complete execution costs, and CPU replay of recorded results.','批量保真度检验、完整执行成本，以及基于记录结果的 CPU 复现。')),
         ('EvoVLA',GH+'AIGeeksGroup/EvoVLA',t('Collaborative research','合作研究'),t('Code and data for self-evolving vision–language–action models.','自进化视觉语言动作模型的代码与数据。')),
         ('MobileVLA-R1',GH+'AIGeeksGroup/MobileVLA-R1',t('Collaborative research','合作研究'),t('Reinforcement learning for mobile robot navigation and action.','用于移动机器人导航与行动的强化学习研究。')),
-        ('Geometry-consistent worlds',GH+'AIGeeksGroup/Awesome-GC-VWM',t('Survey & reading list','综述与阅读清单'),t('Our survey of geometry across views and time is in major revision at IJCV.','跨视角、跨时间的几何一致性综述。期刊稿获 IJCV 大修。'))]
+        ('Geometry-consistent worlds',GH+'AIGeeksGroup/Awesome-GC-VWM',t('Survey & reading list','综述与阅读清单'),t('With Hao Tang and Ling Shao, I study how video world models preserve geometry across views and time. IJCV requested a major revision.','与唐浩、邵岭等合作者梳理视频世界模型的跨视角与时序一致性。期刊稿获 IJCV 大修。'))]
     pcards = ''.join(f'<a href="{url}" class="project-card reveal"><div>{icon("code")}<span>{kind}</span></div><h3>{name}</h3><p>{desc}</p><span class="project-link">{t("Explore repository","浏览仓库")}</span></a>' for name,url,kind,desc in projects)
     kinds = {'Research fork':'合作研究 · Fork','Fork':'Fork','Repository':'研究仓库','Project':'项目','Profile':'个人资料','Website':'网站'}
     directory = ''.join(f'<li>{link(GITHUB+"/"+name,escape(name))}<span>{kinds[k] if zh else k}</span><p>{cn if zh else en}</p></li>' for name,k,en,cn in repos)
@@ -96,10 +96,11 @@ def homepage(zh, papers, repos):
     <section class="contact wrap reveal"><div><p class="eyebrow">{t('LET’S COMPARE QUESTIONS','从一个好问题开始交流')}</p><h2>{t('Good research starts<br>with a conversation.','期待与您交流，<br>让好问题成为好研究。')}</h2></div><div><p>{t('Interested in trustworthy AI, retrieval, or embodied intelligence? I’d be glad to connect.','如果您也关注可信 AI、信息检索或具身智能，欢迎交流研究与合作想法。')}</p>{link('mailto:2401111090@stu.pku.edu.cn',icon('mail')+t('Get in touch','联系我'),'btn')}<span class="email">2401111090@stu.pku.edu.cn</span></div></section>'''
     journal = sage_feature(zh, next(p for p in papers if p['id']=='sage-screenwriting'), pub)
     # Direct reading paths keep the long-form exhibits optional for busy readers.
-    entries = [('all', t('Complete library','完整目录'), len(papers)),
-               ('proceedings',t('Conference papers','会议论文'),sum(p['category']=='proceedings' for p in papers)),
-               ('journal',t('Journal articles','期刊论文'),sum(p['category']=='journal' for p in papers)),
-               ('accepted',t('Accepted work','已录用'),sum(p['category']=='accepted' for p in papers))]
+    entries = [('all', t('All records','完整目录'), len(papers))]
+    for key, label in [('papers', t('Published & accepted','已发表与录用')),
+                       ('preprint', t('Preprints','预印本')),
+                       ('abstract', t('Conference abstracts','会议摘要'))]:
+        entries.append((key, label, sum(overview_group(p)==key for p in papers)))
     entry_links = ''.join(f'<a href="{pub}{"" if key=="all" else "?type="+key}"><span>{label}</span><b>{count:02d}</b></a>' for key,label,count in entries)
-    entry = f'<section class="wrap research-entry" aria-label="{t("Browse publication records","浏览成果目录")}"><div><p class="eyebrow">{t("THE FULL RECORD","研究全貌")}</p><p>{t("Read the work.<br>Follow the evidence.","阅读研究，<br>追溯证据。")}</p></div><nav>{entry_links}</nav></section>'
+    entry = f'<section class="wrap research-entry" aria-label="{t("Browse publication records","浏览成果目录")}"><div><p class="eyebrow">{t("THE FULL RECORD","研究全貌")}</p><p>{t("Explore my<br>research record.","研究成果<br>分类浏览")}</p></div><nav>{entry_links}</nav></section>'
     return hero+entry+atlas+featured+recent+journal+demos+resources+about

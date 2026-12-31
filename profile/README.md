@@ -2,7 +2,7 @@
 
 **AI research · Peking University**
 
-I am a Ph.D. student in Management Science and Information Systems at the **Guanghua School of Management, Peking University**. I turn domain theories into rules for training and evaluating language models. I study how models weigh evidence, revise decisions and track progress in the physical world.
+I am a Ph.D. student in Management Science and Information Systems at the **Guanghua School of Management, Peking University**. I turn theories of human choice into rules that AI systems can learn and test. I study which evidence should change a decision and how to detect shortcuts in model behavior.
 
 [Academic website](https://yzd2002.github.io/) · [中文主页](https://yzd2002.github.io/zh/) · [All research](https://yzd2002.github.io/publications.html) · [Google Scholar](https://scholar.google.com/citations?user=0XE_GW4AAAAJ) · [ACL Anthology](https://aclanthology.org/people/zida-yang/) · [OpenReview](https://openreview.net/profile?id=~Zida_Yang1) · [ORCID](https://orcid.org/0009-0000-2386-2533) · [Email](mailto:2401111090@stu.pku.edu.cn)
 
@@ -12,10 +12,10 @@ I am a Ph.D. student in Management Science and Information Systems at the **Guan
 - **What evidence can a decision use?** Time-aware retrieval, evidence conservation, and explicit intervention mechanisms. [Explore retrieval and decisions](https://yzd2002.github.io/publications.html?topic=retrieval).
 - **How does perception become reliable action?** Vision–language–action learning and geometrically consistent world models. [Explore embodied intelligence](https://yzd2002.github.io/publications.html?topic=embodied).
 
-## Recent publications and decisions
+## Research highlights
 
 - **[Sage Open 16(4)](https://doi.org/10.1177/21582440261518235)** · Published online **29 December 2026**. I am the second and corresponding author of [Evaluating Narrative Consistency and Authorship Attribution in AI Assisted Screenwriting](https://yzd2002.github.io/publications.html#sage-screenwriting). [2025 JCR Q1, Social Sciences, Interdisciplinary](https://www.iit.comillas.edu/publicacion/info_revista/en/669/SAGE_Open).
-- **IJCV** · Major revision requested for the journal version of our [video world models survey](https://yzd2002.github.io/publications.html#geometry). The public version is an SSRN preprint.
+- **IJCV** · Major revision requested for our [video world models survey](https://yzd2002.github.io/publications.html#geometry) with Hao Tang, Ling Shao and colleagues. The public version is an SSRN preprint.
 - **AAAI 2027** · [Beyond Vote-NDCG](https://yzd2002.github.io/publications.html#beyond-vote) accepted. Co-first author and project lead.
 - **WSDM 2027 Findings** · Three first-author papers accepted. [MechEdit-Agent](https://yzd2002.github.io/publications.html#mechedit), [EXACT-Bench](https://yzd2002.github.io/publications.html#exact) and [Copies Should Not Create Evidence](https://yzd2002.github.io/publications.html#copies).
 
@@ -36,24 +36,24 @@ Study progress-aware learning for long-horizon robot manipulation. Co-first auth
 
 ## Complete research record
 
+[**20 published or accepted works**](https://yzd2002.github.io/publications.html?type=papers) · [2 preprints](https://yzd2002.github.io/publications.html?type=preprint) · [2 conference abstracts](https://yzd2002.github.io/publications.html?type=abstract)
+
 <details>
 <summary><b>Browse all 24 entries, with author order and confirmed roles</b> · updated 31 December 2026</summary>
 
-### Accepted work
+### Conference papers, published and accepted
 
 - **[Beyond Vote-NDCG: Pool-Invariant Extractive Evidence Interfaces for Auditable Multimodal Review Ranking](https://yzd2002.github.io/publications.html#beyond-vote)**<br>
-  **Zida Yang**, Guquan You, Weiqing Zeng, Tiancai Liang, Jiexin Zheng. *AAAI 2027*. Co-first author · Project lead. Equal contribution: Zida Yang, Guquan You. Corresponding author(s): Jiexin Zheng.
+  **Zida Yang**, Guquan You, Weiqing Zeng, Tiancai Liang, Jiexin Zheng. *AAAI 2027* · Accepted. Co-first author · Project lead. Equal contribution: Zida Yang, Guquan You. Corresponding author(s): Jiexin Zheng.
 
 - **[MechEdit-Agent: Auditable Mechanism-Editable Event Twins for Risk-Aware Compound-Flood Emergency Response](https://yzd2002.github.io/publications.html#mechedit)**<br>
-  **Zida Yang**, Xiaoshuo Zhu. *WSDM 2027 Findings*. First author.
+  **Zida Yang**, Xiaoshuo Zhu. *WSDM 2027 Findings* · Accepted. First author.
 
 - **[EXACT-Bench: EX-ante Availability-aware Counterfactual Temporal Retrieval over Versioned Knowledge Snapshots](https://yzd2002.github.io/publications.html#exact)**<br>
-  **Zida Yang**, Yipeng Li. *WSDM 2027 Findings*. First author.
+  **Zida Yang**, Yipeng Li. *WSDM 2027 Findings* · Accepted. First author.
 
 - **[Copies Should Not Create Evidence: Conservation Laws for Web Retrieval under Representation Multiplicity](https://yzd2002.github.io/publications.html#copies)**<br>
-  **Zida Yang**, Weiqing Zeng, Guquan You, Cong Wang, Jiexin Zheng. *WSDM 2027 Findings*. First author.
-
-### Published conference papers
+  **Zida Yang**, Weiqing Zeng, Guquan You, Cong Wang, Jiexin Zheng. *WSDM 2027 Findings* · Accepted. First author.
 
 - **[SEAL-PR: Scientific Evidence-Audited and Locally Isolated Peer Review under Untrusted Manuscripts](https://yzd2002.github.io/publications.html#2026.aacl-long.289)**<br>
   **Zida Yang**, Guquan You, Weiqing Zeng, Yu Zheng. *IJCNLP–AACL 2026 · Long Papers · 6385–6404*. Co-first author · Project lead. Equal contribution: Zida Yang, Guquan You. Corresponding author(s): Yu Zheng.

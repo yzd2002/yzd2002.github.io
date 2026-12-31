@@ -237,7 +237,8 @@ if (filters) {
   const entries = records.map(node => ({node, text:normalize(node.textContent+' '+(node.dataset.search||''))}));
   const initial = new URLSearchParams(location.search);
   let topic = buttons.some(b => b.dataset.topic === initial.get('topic')) ? initial.get('topic') : 'all';
-  type.value = [...type.options].some(o => o.value === initial.get('type')) ? initial.get('type') : 'all';
+  const requestedType = initial.get('type') === 'accepted' ? 'papers' : initial.get('type');
+  type.value = [...type.options].some(o => o.value === requestedType) ? requestedType : 'all';
   search.value = initial.get('q') || '';
   const print = document.getElementById('print-index');
   const compact = document.getElementById('compact-view');
@@ -251,7 +252,7 @@ if (filters) {
     const terms = normalize(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
     for (const {node,text} of entries) {
-      const match = (type.value === 'all' || node.dataset.cat === type.value)
+      const match = (type.value === 'all' || node.dataset.type === type.value || node.dataset.group === type.value)
         && (topic === 'all' || node.dataset.topics.split(' ').includes(topic))
         && terms.every(term => text.includes(term));
       node.hidden = !match;

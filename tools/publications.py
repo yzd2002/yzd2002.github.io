@@ -1,6 +1,6 @@
 """Readable, filterable research library with progressive enhancement."""
 from html import escape
-from content import SCHOLAR, AUTHOR, ORCID
+from content import SCHOLAR, AUTHOR, ORCID, overview_group, publication_type
 from research_metadata import TOPICS, READING
 from journal_context import journal_context
 from authorship import author_markup, authorship_markup, talk_label
@@ -11,7 +11,7 @@ def publications(zh, papers, assets):
     pre = '../' if zh else './'
     e = lambda value: escape(str(value), quote=True)
     categories = {
-        'accepted': t('Accepted', '已录用'),
+        'papers': t('Published & accepted', '已发表与录用'),
         'proceedings': t('Conference papers', '会议论文'),
         'journal': t('Journal articles', '期刊论文'),
         'workshop': t('Workshop papers', '工作坊论文'),
@@ -35,7 +35,7 @@ def publications(zh, papers, assets):
       <div class="topic-select-wrap"><label class="type-label" for="research-topic">{t('Research area','研究方向')}</label><select id="research-topic">{topic_options}</select></div>
       <div class="type-select-wrap"><label class="type-label" for="publication-type">{t('Publication type','成果类型')}</label><select id="publication-type">{options}</select></div>
       <button type="button" id="reset-filters">{t('Reset filters','重置筛选')}</button>
-      <p class="library-key">{t('Accepted work, published papers, preprints, and abstracts are labeled separately.','已录用、已发表、预印本与会议摘要分别标注。')}</p>
+      <p class="library-key">{t('Published and accepted work includes conference and workshop papers, journal articles and supplements. Preprints and conference abstracts are separate.','已发表与录用包括会议论文、工作坊论文、期刊论文及增刊。预印本和会议摘要单列。')}</p>
     </aside>'''
     roles = {'Co-first & corresponding author':'共同第一作者、通讯作者', 'Co-first author':'共同第一作者', 'First author':'第一作者', 'Co-first author · Project lead':'共同第一作者 · 项目负责人', 'First author · Project lead':'第一作者 · 项目负责人', 'Second & corresponding author':'第二作者、通讯作者', 'First & corresponding author':'第一作者、通讯作者'}
     rows = ''
@@ -66,8 +66,8 @@ def publications(zh, papers, assets):
             cite = f'<details class="cite"><summary>{t("Cite this paper","引用此文")}</summary><pre>{e(bibpath.read_text(encoding="utf-8").strip())}</pre><button class="copy-citation" type="button" hidden>{t("Copy BibTeX","复制 BibTeX")}</button>{a(pre+"assets/citations/"+p["id"]+".bib",t("Open .bib","查看 .bib"))}<span class="feedback" role="status"></span></details>'
         # The publisher moved SEAL-PR to the long-paper volume. Keep incoming links working.
         legacy_anchor = '<span id="2026.aacl-short.30"></span>' if p['id'] == '2026.aacl-long.289' else ''
-        rows += f'''<article class="paper" id="{e(p['id'])}" data-cat="{p['category']}" data-topics="{' '.join(topic_keys)}" data-search="{e(p.get('authors_en',''))}">
-          <div class="meta">{legacy_anchor}<span>{p['year']}</span><small>{categories[p['category']]}</small></div>
+        rows += f'''<article class="paper" id="{e(p['id'])}" data-cat="{p['category']}" data-type="{publication_type(p)}" data-group="{overview_group(p)}" data-topics="{' '.join(topic_keys)}" data-search="{e(p.get('authors_en',''))}">
+          <div class="meta">{legacy_anchor}<span>{p['year']}</span><small>{categories[publication_type(p)]}</small></div>
           <div class="record"><div class="venue">{e(p['venue'])}{(' · '+t('Accepted','已录用')) if p['category']=='accepted' else ''}{oral}</div>
           <h3 lang="{p.get('language','en')}">{title}</h3>{english_title}<p class="by">{by}</p>{role_html}{author_notes}{acceptance}{publication_date}
           <p class="research-takeaway">{e(cn if zh else en)}</p><div class="paper-topics">{tags}</div>

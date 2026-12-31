@@ -5,6 +5,14 @@ SCHOLAR='https://scholar.google.com/citations?user=0XE_GW4AAAAJ'
 GITHUB=GH+'yzd2002'
 AUTHOR=ACL+'people/zida-yang/'
 ORCID='https://orcid.org/0009-0000-2386-2533'
+# Each public record belongs to exactly one overview group.
+def overview_group(paper):
+    category = paper['category']
+    return category if category in ('preprint', 'abstract') else 'papers'
+
+def publication_type(paper):
+    return 'proceedings' if paper['category']=='accepted' else paper['category']
+
 def paper(id,title,venue,category,year,authors='',url='',note='',cn='',links=(),role='',presentation='',accepted_on='',journal=''):
     return dict(id=id,title=title,venue=venue,category=category,year=year,authors=authors,url=url,note=note,cn=cn,links=links,role=role,presentation=presentation,accepted_on=accepted_on,journal=journal)
 def acl(id,title,venue,cat,authors,note='',cn='',role='',presentation=''):

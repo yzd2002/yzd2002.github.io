@@ -47,7 +47,7 @@ The homepage introduces three research directions with representative papers, di
 
 [Sage Open 16(4)](https://doi.org/10.1177/21582440261518235) published the screenwriting article online on 29 December 2026. The [publisher deposit](https://api.crossref.org/works/10.1177/21582440261518235) records its DOI, author order and online date. The 2025 JCR context is documented in the [journal note](docs/sage-open-2026-12-08.md).
 
-The bilingual index contains **24 distinct records**, including **3 published journal articles** and **4 accepted conference papers**. The journal revision of the video world model survey shares one entry with the SSRN preprint. A revision request is not an acceptance.
+The bilingual index contains **24 distinct records**, with **20 published or accepted works** (13 conference papers including Findings, 3 journal articles, 3 workshop papers and 1 journal supplement), plus 2 preprints and 2 conference abstracts. The journal revision of the video world model survey shares one entry with the SSRN preprint. A revision request is not an acceptance.
 
 Run `python tools/profile.py` after rebuilding the site. The generated `profile/README.md` is also used in the [GitHub profile repository](https://github.com/yzd2002/yzd2002).
 
